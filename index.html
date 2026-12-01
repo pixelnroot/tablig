@@ -560,18 +560,11 @@ VIEWS.welcome = () => {
     <p class="en">Mariner Tablighi Brothers</p>
     <p class="tag-line">জাহাজে হোক বা ডাঙায়, দ্বীনের পথে ভাইয়েরা একসাথে।</p>
   </section>
-  <div class="card stack" style="margin:18px 0">
-    <div class="row">${ic("bell","width=22 height=22 style='color:var(--teal);flex:none'")}<span>জরুরি নোটিশ সবার আগে পান</span></div>
-    <div class="row">${ic("cal","width=22 height=22 style='color:var(--teal);flex:none'")}<span>জোড়, ইজতেমা ও মাশওয়ারার খবর জানুন, যোগ দিন</span></div>
-    <div class="row">${ic("route","width=22 height=22 style='color:var(--teal);flex:none'")}<span>নিজের তাবলীগ সফরের হিসাব রাখুন</span></div>
-    <div class="row">${ic("user","width=22 height=22 style='color:var(--teal);flex:none'")}<span>নিজের প্রোফাইল তৈরি ও হালনাগাদ করুন</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px">
+    <a class="btn btn-primary" href="#login" style="font-size:18px;padding:16px 8px;text-align:center">ঢুকুন</a>
+    <a class="btn btn-ghost" href="#join" style="font-size:18px;padding:16px 8px;text-align:center">নিবন্ধন</a>
   </div>
-  <div class="stack">
-    <a class="btn btn-primary btn-block" href="#login" style="font-size:19px;padding:16px">ঢুকুন: মোবাইল বা CDC নম্বর দিয়ে</a>
-    <a class="btn btn-ghost btn-block" href="#join">নতুন? ১ মিনিটে নিবন্ধন করুন</a>
-    <p style="text-align:center;margin:6px 0 0"><a class="small" href="#adminlogin">${ic("shield","width=16 height=16 style='vertical-align:-3px'")} অ্যাডমিন লগইন</a></p>
-  </div>
-  <p class="small muted" style="margin-top:18px">নিবন্ধনের পর অ্যাডমিন আপনার CDC বা Cadet নম্বর যাচাই করবেন।</p>`;
+  <p style="text-align:center;margin:6px 0 0"><a class="small" href="#adminlogin">${ic("shield","width=16 height=16 style='vertical-align:-3px'")} অ্যাডমিন লগইন</a></p>`;
 };
 
 VIEWS.home = () => {
@@ -1025,8 +1018,7 @@ VIEWS.login = () => `${loginTabs("m")}<div class="card"><form data-form="login">
   <input type="hidden" name="remember" value="1">
   <div id="login-err" class="err" style="margin:-6px 0 10px" role="alert"></div>
   <button class="btn btn-primary btn-block" type="submit" style="font-size:19px;padding:16px">ঢুকুন</button></form></div>
-  <p class="small muted" style="text-align:center">পাসওয়ার্ড লাগবে না। নতুন হলে নম্বর দিন, নিবন্ধনের বোতাম আসবে।</p>
-  <a class="btn btn-ghost btn-block" href="#join">নতুন? নিবন্ধন করুন</a>`;
+`;
 VIEWS.adminlogin = () => {
   const ready = S.mode==="local" || S.loaded.has("admins");
   const none = ready && list("admins").length===0;
