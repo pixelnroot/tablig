@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মেরিনার তাবলীগী ব্রাদার্স</title>
+<style>
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:400;font-display:swap;src:local("SolaimanLipi"),url("/_blob/e7f5804fedbf8f78b295fff3e9456102") format("woff2")}
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:700;font-display:swap;src:local("SolaimanLipi Bold"),local("SolaimanLipi"),url("/_blob/702f27de46401fd90f37e02a2470ef57") format("woff2")}
+:root{
+  --bg:#EDF2F1; --surface:#FFFFFF; --surface-2:#F5F8F7; --ink:#10242F; --ink-2:#465A62; --line:#D3DFDC;
+  --navy:#0F2F44; --on-navy:#F2F7F6; --teal:#17756F; --teal-soft:#D8EDE9; --land:#2E6A3E; --land-soft:#E0EEE1;
+  --on-land:#FFFFFF; --on-teal:#FFFFFF; --bay:#D7E9EF; --map-land:#FFFFFF; --map-line:#9DB8B4; --warn:#B0432D; --warn-soft:#F6E2DC; --flag:#D9A62E; --flag-soft:#F7EDD2;
+  --sea-a:#0E3A55; --sea-b:#165C7C; --shadow:0 1px 2px rgba(16,36,47,.08);
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#041A2C; --surface:#0A2840; --surface-2:#0F3352; --ink:#EAF4FB; --ink-2:#A9C4D8; --line:#1D4566;
+    --navy:#03152A; --on-navy:#EAF4FB; --teal:#3DB5E6; --teal-soft:#0E3A58; --on-teal:#03223A; --land:#7BC88F; --land-soft:#143A2B;
+    --on-land:#062012; --bay:#03182A; --map-land:#1A3B58; --map-line:#3D6585; --warn:#F59B84; --warn-soft:#3F2420; --flag:#F2C14E; --flag-soft:#3A3220;
+    --sea-a:#05304F; --sea-b:#0B5C8C; --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#041A2C; --surface:#0A2840; --surface-2:#0F3352; --ink:#EAF4FB; --ink-2:#A9C4D8; --line:#1D4566;
+  --navy:#03152A; --on-navy:#EAF4FB; --teal:#3DB5E6; --teal-soft:#0E3A58; --on-teal:#03223A; --land:#7BC88F; --land-soft:#143A2B;
+  --on-land:#062012; --bay:#03182A; --map-land:#1A3B58; --map-line:#3D6585; --warn:#F59B84; --warn-soft:#3F2420; --flag:#F2C14E; --flag-soft:#3A3220;
+  --sea-a:#05304F; --sea-b:#0B5C8C; --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"SolaimanLipi","Siyam Rupali","Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+img{max-width:100%}
+.hidden{display:none!important}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:var(--on-navy)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:56px}
+.top h1{font-size:19px;font-weight:600;margin:0;flex:1;line-height:1.3}
+.top small{display:block;font-size:12px;opacity:.7;font-weight:400}
+.icon-btn{background:transparent;border:0;color:inherit;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.08)}
+.icon-btn svg{width:22px;height:22px}
+.banner{background:var(--flag-soft);color:var(--ink);font-size:14px;padding:8px 14px;text-align:center;border-bottom:1px solid var(--line)}
+
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.no-nav main{padding-bottom:40px}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;text-decoration:none;color:var(--ink-2);font-size:12.5px}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current="page"]{color:var(--teal);font-weight:600}
+.nav a[aria-current="page"] svg{stroke-width:2.2}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,15,20,.45);z-index:40}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(300px,85vw);background:var(--surface);z-index:41;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;gap:2px;overflow:auto}
+.drawer h2{font-size:15px;color:var(--ink-2);font-weight:500;margin:4px 10px 10px}
+.drawer a,.drawer button.link{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:10px;text-decoration:none;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer;font-size:16px;width:100%}
+.drawer a:hover,.drawer button.link:hover{background:var(--surface-2)}
+.drawer svg{width:20px;height:20px;color:var(--teal)}
+
+/* sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:92vh;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 20px);max-width:760px;margin:0 auto}
+.sheet-scrim{z-index:50}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+.sheet-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sheet-head h2{flex:1;margin:0;font-size:19px;line-height:1.35}
+@media (min-width:700px){.sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:18px;max-height:86vh;width:min(620px,92vw)}}
+
+/* type & blocks */
+h2.sec{font-size:17px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h2.sec .more{margin-left:auto;font-size:14px;font-weight:500;text-decoration:none}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stack>*+*{margin-top:10px}
+.row{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:11px 18px;font-weight:600;cursor:pointer;text-decoration:none;min-height:46px;font-size:16px}
+.btn-primary{background:var(--teal);color:var(--on-teal)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-danger{background:var(--warn-soft);color:var(--warn)}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.tag.teal{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.tag.land{background:var(--land-soft);color:var(--land);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.flag{background:var(--flag-soft);color:var(--ink);border-color:transparent}
+.empty{text-align:center;padding:28px 16px;color:var(--ink-2)}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+
+/* forms */
+.f{display:block;margin-bottom:16px}
+.f>span{display:block;font-size:14.5px;font-weight:500;margin-bottom:5px}
+.f>span em{font-style:normal;color:var(--warn)}
+.f>span i{font-style:normal;font-weight:400;color:var(--ink-2);font-size:13px}
+.in,select.in,textarea.in{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);min-height:46px;font-size:16px}
+textarea.in{min-height:96px;resize:vertical}
+.in:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+.hint{font-size:13px;color:var(--ink-2);margin-top:4px}
+.err{font-size:13.5px;color:var(--warn);margin-top:4px}
+.check{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:-6px 0 14px}
+.check input{width:18px;height:18px;accent-color:var(--teal)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:420px){.grid2.collapse{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14.5px;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal);font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 6px;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.steps{display:flex;gap:6px;margin:4px 0 6px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--teal)}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.stepper button{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink-2);font-size:12.5px;line-height:1.3}
+.stepper button::before{content:"";display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.stepper button.done::before,.stepper button.cur::before{background:var(--teal)}
+.stepper button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);font-size:12px;margin-right:4px}
+.stepper button.cur{color:var(--ink);font-weight:700}
+.stepper button.cur b,.stepper button.done b{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+@media (max-width:420px){.stepper button span{display:block;margin-top:2px}}
+.step-bar{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.step-bar .btn{flex:1}
+.step-bar span{flex:1}
+.dob{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:8px}
+.ok-line{color:var(--land);font-weight:600;margin:-4px 0 16px}
+.pw-wrap{position:relative}
+.pw-wrap .in{padding-right:72px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--teal);font-size:14px;font-weight:700;cursor:pointer;padding:8px}
+.pend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;font-size:13px;text-align:center}
+.pend span{padding:7px 4px;border-radius:9px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.pend span.done{background:var(--land-soft);color:var(--land);border-color:transparent;font-weight:700}
+.pend span.cur{background:var(--flag-soft);color:var(--ink);border-color:var(--flag);font-weight:700}
+.linkish{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit}
+.co-row{display:grid;grid-template-columns:1.4fr 1fr .8fr auto;gap:8px;align-items:end;margin-bottom:8px}
+@media (max-width:480px){.co-row{grid-template-columns:1fr 1fr}.co-row .in:first-child{grid-column:1/-1}}
+
+/* avatar & members */
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;background:var(--teal-soft);color:var(--teal);overflow:hidden;font-size:18px}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.lg{width:84px;height:84px;font-size:30px}
+.m-card{display:flex;gap:12px;align-items:center;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left;width:100%;color:inherit}
+.m-card:hover{border-color:var(--teal)}
+.m-card h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.m-card p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.m-card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.kv{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:8px 12px;font-size:15px}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0;word-break:break-word}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 12px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;cursor:pointer;font-weight:500;color:var(--ink-2);white-space:nowrap;font-size:15px}
+.tabs button[aria-selected="true"]{color:var(--teal);border-color:var(--teal);font-weight:600}
+
+/* welcome */
+.hero{--ph:270px;background:#03152A;color:#F2F8FC;margin:-16px -14px 0;padding:34px 22px calc(var(--ph) - 40px);position:relative;overflow:hidden}
+@media (min-width:480px){.hero{--ph:calc(min(100vw,788px) * .5625);padding-bottom:calc(var(--ph) - 30px)}}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--ph);background:url("/_blob/77f818762bd18ce94c97c476f2065516") center/cover no-repeat,linear-gradient(180deg,#0B4F7E,#0E6BA8);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 14%,#000 30%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 14%,#000 30%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--bg));pointer-events:none}
+.hero>*:not(.hero-theme){position:relative;z-index:1}
+.hero-theme{z-index:2}
+.hero-theme{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;color:#F2F8FC;background:rgba(3,21,42,.35)!important}
+.hero h1,.hero p{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.saver .hero::before{background:linear-gradient(180deg,#0B4F7E,#0E6BA8)}
+.cover{height:104px;margin:-14px -14px 14px;border-radius:13px 13px 0 0;background:linear-gradient(180deg,rgba(3,21,42,.05),rgba(3,21,42,.35)),url("/_blob/77f818762bd18ce94c97c476f2065516") center 52%/cover,var(--sea-b)}
+.saver .cover{background:linear-gradient(135deg,var(--sea-a),var(--sea-b));height:44px}
+.hero h1{font-size:clamp(30px,8vw,44px);line-height:1.15;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.hero .en{font-size:15px;opacity:.75;margin:0 0 14px}
+.hero p.tag-line{font-size:18px;margin:0 0 22px;max-width:30ch;line-height:1.5}
+.hero svg.sea{display:block;width:calc(100% + 44px);margin:0 -22px;height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.stats div{background:var(--surface);padding:12px 8px;text-align:center}
+.stats b{display:block;font-size:24px;line-height:1.2}
+.stats span{font-size:13px;color:var(--ink-2)}
+
+/* home */
+.greet{display:flex;gap:14px;align-items:center}
+.greet h2{margin:0;font-size:20px;line-height:1.3}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13.5px;padding:12px 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);line-height:1.3}
+.qa-grid a svg{width:24px;height:24px;color:var(--teal)}
+.qa-grid a.blood svg{color:var(--warn)}
+@media (max-width:360px){.qa-grid{grid-template-columns:repeat(2,1fr)}}
+.list-item{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:inherit;text-decoration:none}
+.list-item:hover{border-color:var(--teal)}
+.list-item h3{margin:0 0 2px;font-size:16px;font-weight:600;line-height:1.4}
+.list-item p{margin:0;font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.date-box{flex:none;width:56px;text-align:center;border-radius:12px;background:var(--teal-soft);color:var(--teal);padding:6px 0;line-height:1.15}
+.date-box b{display:block;font-size:22px}
+.date-box span{font-size:12.5px}
+.trip-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.trip-sum div{background:var(--surface-2);border-radius:10px;padding:8px 2px}
+.trip-sum b{display:block;font-size:20px;line-height:1.2;color:var(--teal)}
+.trip-sum span{font-size:12px;color:var(--ink-2);line-height:1.25;display:block}
+
+/* map */
+.bd-map{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"rangpur . ." "rajshahi mymensingh sylhet" "khulna dhaka chattogram" "khulna barishal chattogram" "sea sea chattogram";gap:6px}
+.div-tile{border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);background:var(--surface)}
+.div-tile b{font-size:26px;line-height:1}
+.div-tile span{font-size:14px;font-weight:600}
+.div-tile small{font-size:12px;color:var(--ink-2)}
+.div-tile[aria-pressed="true"]{outline:3px solid var(--flag);outline-offset:1px}
+.div-tile.l1{background:var(--land-soft)}
+.div-tile.l2{background:color-mix(in srgb,var(--land) 35%,var(--surface))}
+.div-tile.l3{background:var(--land);color:var(--on-land)}
+.div-tile.l3 small{color:var(--on-land);opacity:.85}
+.sea-tile{grid-area:sea;border:0;border-radius:14px;padding:12px;color:#EAF4F6;cursor:pointer;text-align:left;background:linear-gradient(160deg,var(--sea-b),var(--sea-a));position:relative;overflow:hidden;min-height:92px}
+.sea-tile b{font-size:26px;line-height:1;display:block}
+.sea-tile span{font-weight:600;font-size:14px}
+.sea-tile small{display:block;font-size:12px;opacity:.8}
+.sea-tile svg{position:absolute;right:-6px;bottom:-4px;width:150px;opacity:.35}
+.sea-tile[aria-pressed="true"]{outline:3px solid var(--flag);outline-offset:1px}
+.map-wrap{position:relative;max-width:520px;margin:0 auto}
+.bdsvg{display:block;width:100%;height:auto;border-radius:16px;background:var(--bay);touch-action:manipulation}
+.bdsvg .bay{fill:var(--bay)}
+.bdsvg .dp{stroke:var(--map-line);stroke-width:1;stroke-linejoin:round;cursor:pointer;fill:var(--map-land);transition:fill .15s}
+.bdsvg .dp.l1{fill:var(--land-soft)}
+.bdsvg .dp.l2{fill:color-mix(in srgb,var(--land) 50%,var(--map-land))}
+.bdsvg .dp.l3{fill:var(--land)}
+.bdsvg .dp:hover,.bdsvg .dp:focus-visible{fill:var(--flag-soft);outline:none}
+.bdsvg .dp.on{fill:var(--flag);stroke:var(--ink);stroke-width:2}
+.bdsvg .dv{fill:none;stroke:var(--land);stroke-width:2.2;pointer-events:none;stroke-linejoin:round;opacity:.75}
+.bdsvg .dv.on{stroke:var(--ink);stroke-width:3.5;opacity:1}
+.bdsvg .dl{font-size:25px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bay);stroke-width:6px;stroke-linejoin:round;pointer-events:none;opacity:.8}
+.bdsvg .bub{cursor:pointer}
+.bdsvg .bub circle{fill:var(--teal);stroke:var(--surface);stroke-width:2.5}
+.bdsvg .bub text{fill:var(--on-teal);font-size:21px;font-weight:700;text-anchor:middle;pointer-events:none}
+.bdsvg .sea-btn{cursor:pointer}
+.bdsvg .sea-btn rect{fill:var(--sea-a);stroke:var(--sea-b);stroke-width:2}
+.bdsvg .sea-btn.on rect{stroke:var(--flag);stroke-width:4}
+.bdsvg .sea-btn text{fill:#EAF4F6;text-anchor:middle;pointer-events:none}
+.bdsvg .sea-btn .s1{font-size:24px;font-weight:700}
+.bdsvg .sea-btn .s2{font-size:21px;opacity:.85}
+.map-reset{position:absolute;top:10px;right:10px}
+.legend{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--ink-2);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.dist-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.dist-list button{display:flex;justify-content:space-between;gap:6px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);cursor:pointer;font-size:14.5px;color:var(--ink)}
+.dist-list button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.dist-list button b{color:var(--teal)}
+.dist-list button.zero{color:var(--ink-2)}
+.dist-list button.zero b{color:var(--ink-2);font-weight:400}
+
+/* timeline */
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:12px}
+.tl-item::before{content:"";position:absolute;left:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.tl-item.foreign::before{background:var(--flag)}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:14.5px;max-width:90vw;text-align:center}
+.lock{text-align:center;padding:36px 18px}
+.lock svg{width:44px;height:44px;color:var(--ink-2)}
+.progress{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--teal)}
+.answer{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin-top:8px;font-size:15px}
+.answer.best{border-color:var(--land)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar-row i{display:block;height:10px;border-radius:5px;background:var(--teal)}
+.loader{display:grid;place-items:center;min-height:60vh;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .sheet{animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}}
+  @media (min-width:700px){.sheet{animation:none}}
+}
+</style>
+</head>
+<body>
+<div id="root"><div class="loader">লোড হচ্ছে…</div></div>
+<div id="overlay"></div>
+<script>
+"use strict";
+/* ---------- constants ---------- */
+const DIVISIONS = [
+  {id:"rangpur",name:"রংপুর",d:["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","ঠাকুরগাঁও","পঞ্চগড়"]},
+  {id:"rajshahi",name:"রাজশাহী",d:["রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","জয়পুরহাট"]},
+  {id:"mymensingh",name:"ময়মনসিংহ",d:["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]},
+  {id:"sylhet",name:"সিলেট",d:["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"]},
+  {id:"khulna",name:"খুলনা",d:["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর","ঝিনাইদহ","মাগুরা","নড়াইল"]},
+  {id:"dhaka",name:"ঢাকা",d:["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মানিকগঞ্জ","মুন্সীগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","মাদারীপুর","গোপালগঞ্জ","রাজবাড়ী","শরীয়তপুর"]},
+  {id:"chattogram",name:"চট্টগ্রাম",d:["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","নোয়াখালী","লক্ষ্মীপুর","চাঁদপুর","ব্রাহ্মণবাড়িয়া","রাঙ্গামাটি","খাগড়াছড়ি","বান্দরবান"]},
+  {id:"barishal",name:"বরিশাল",d:["বরিশাল","ভোলা","পটুয়াখালী","পিরোজপুর","ঝালকাঠি","বরগুনা"]}
+];
+/* Bangladesh district boundaries: geoBoundaries BGD ADM2 (BBS, OCHA ROAP), CC BY 3.0 IGO; simplified */
+const BDMAP = {"w":580,"h":811,"d":{"বাগেরহাট":"M192,639 195,634 194,622 201,601 195,589 200,586 200,580 205,571 197,544 193,537 202,515 207,515 214,508 212,502 219,490 223,488 225,493 242,504 239,531 240,536 244,539 242,547 245,551 241,558 234,562 237,568 232,581 236,597 230,609 234,628 232,637 230,642 227,636 212,638 213,646 209,648 202,648 200,654 195,652Z","বান্দরবান":"M496,629 503,625 504,628 507,628 508,623 513,620 512,614 505,604 508,601 505,586 506,571 515,573 522,570 533,572 546,585 551,613 562,636 561,670 570,710 560,715 555,699 541,699 540,691 533,685 528,692 522,693 519,700 513,704 515,717 509,723 510,713 504,695 508,691 515,694 517,686 514,682 509,680 509,671 500,663 502,652 506,650 507,647 498,641 498,633Z","বরগুনা":"M234,605 238,602 235,596 241,595 244,592 245,587 251,585 255,572 262,569 269,560 271,554 278,553 266,579 268,584 273,587 278,582 289,582 293,590 289,595 290,602 288,605 284,607 282,612 272,614 272,618 267,619 266,625 256,635 252,631 253,619 249,618 246,623 242,623 237,607Z","বরিশাল":"M251,501 256,489 268,477 275,477 277,487 281,489 287,487 287,478 295,478 299,480 300,484 304,485 308,482 307,477 311,476 321,484 317,490 322,501 327,505 316,515 317,522 312,529 312,535 315,539 312,545 303,547 300,556 293,551 289,555 276,557 272,554 289,539 290,533 282,526 279,518 272,515 269,519 252,509Z","ভোলা":"M312,527 317,522 317,513 327,506 331,517 336,521 338,530 335,530 334,533 340,539 341,549 352,560 358,571 363,569 360,557 363,556 367,565 368,571 371,575 367,589 371,593 367,592 356,610 354,603 360,591 356,589 356,579 350,579 346,600 339,610 343,613 343,616 340,618 335,615 330,625 323,631 321,629 322,622 319,619 317,596 323,584 328,583 328,559 312,536ZM342,625 349,615 353,620 348,631 346,634 335,635 337,626ZM356,557 356,553 350,547 351,541 356,543 361,552 358,553 359,557Z","বগুড়া":"M124,257 126,243 136,241 140,236 139,229 149,230 158,215 164,209 168,208 174,215 178,213 190,218 206,218 211,237 209,241 216,250 210,253 204,265 199,263 196,265 196,272 201,275 201,280 191,284 188,282 169,281 163,273 156,279 151,273 147,274 144,263 139,261 137,253Z","ব্রাহ্মণবাড়িয়া":"M335,390 341,380 340,373 352,370 358,372 365,358 366,352 375,345 374,340 367,335 373,327 389,320 392,323 400,325 405,320 408,321 406,331 403,331 401,336 406,349 405,358 401,360 402,365 397,368 399,376 395,389 389,388 387,392 388,395 394,396 393,400 384,398 372,382 357,386 353,391 344,389 342,396 338,395Z","চাঁদপুর":"M313,436 318,426 318,421 331,421 334,429 338,430 350,423 354,426 371,453 370,467 364,469 352,463 344,470 344,475 336,480 329,478 326,488 325,483 321,484 314,478 317,470 323,473 326,471 325,462 321,460 320,456 324,452 318,447 320,442Z","চট্টগ্রাম":"M422,511 424,506 424,498 431,497 432,492 439,488 443,490 446,487 454,487 456,493 455,500 459,504 462,512 475,516 474,524 479,525 482,529 481,535 487,551 490,550 490,537 493,535 498,537 506,559 501,565 507,574 505,581 509,597 509,611 514,616 509,628 504,629 499,626 488,629 478,635 473,616 474,610 466,588 460,581 455,556 436,530 426,522ZM419,548 419,538 424,537 436,555 437,563 432,565 426,564ZM406,537 409,535 407,531 410,526 409,521 411,521 418,528 416,534 412,536 410,549Z","চুয়াডাঙ্গা":"M85,405 87,400 102,394 103,385 107,384 111,377 117,376 121,380 129,383 130,404 126,414 122,415 122,429 112,436 100,437 101,424 88,414Z","কুমিল্লা":"M324,404 325,397 336,399 345,388 353,391 357,385 373,381 384,397 387,398 388,407 398,421 402,435 407,438 405,443 408,464 413,476 405,479 387,475 378,476 367,470 371,456 368,449 353,427 349,425 339,431 334,429 331,421 333,417Z","কক্সবাজার":"M468,653 470,629 473,626 478,633 495,626 500,641 507,645 510,642 509,637 513,640 514,644 508,646 508,651 503,652 501,658 503,664 509,669 511,673 508,678 517,685 518,694 513,696 509,692 505,697 512,712 509,718 510,724 520,739 520,755 530,781 526,778 510,745 495,725 494,709 490,699 482,686 476,684 469,678 472,674 470,667 474,663 471,654Z","ঢাকা":"M249,353 251,349 253,351 266,350 270,353 276,353 278,350 280,358 290,360 291,368 298,370 304,368 307,377 307,386 310,393 304,397 305,403 300,406 295,401 290,402 282,398 268,417 264,412 254,410 253,404 250,401 255,391 266,388 274,390 278,379 275,376 271,378 267,377 262,368 257,367 256,361Z","দিনাজপুর":"M55,120 57,111 65,109 76,89 80,90 83,85 89,91 97,91 99,100 105,103 112,122 122,128 122,133 129,138 131,144 141,149 142,161 148,170 158,178 165,194 140,192 115,181 106,170 109,162 104,156 93,162 86,161 82,157 74,157 68,148 62,146 63,138 60,136Z","ফরিদপুর":"M188,420 190,416 190,408 200,406 205,408 208,406 213,408 216,405 215,397 222,396 226,391 233,391 241,400 254,403 256,411 264,412 271,420 262,427 259,445 254,444 251,448 246,442 239,445 227,441 211,458 209,454 205,454 205,449 201,441 201,423 192,419 188,423Z","ফেনী":"M398,498 400,478 417,475 414,458 418,448 423,451 429,461 434,484 438,491 432,497 426,499 422,511 423,517 408,512 406,506 409,504 408,500 400,501Z","গাইবান্ধা":"M151,200 154,193 162,193 160,187 168,184 174,166 181,160 181,156 177,154 178,147 187,145 193,139 198,150 212,154 212,168 214,172 218,173 216,178 219,187 219,193 213,194 207,205 207,217 206,219 191,219 178,215 175,218 167,209 162,212 159,211Z","গাজীপুর":"M266,351 269,341 274,341 276,333 283,324 284,318 288,316 297,317 303,310 312,315 317,322 323,320 331,323 329,327 333,341 326,344 328,353 323,359 322,364 307,375 304,375 302,368 291,370 289,362 281,360 277,354 269,355Z","গোপালগঞ্জ":"M209,469 217,468 216,464 212,465 210,462 218,451 216,446 221,446 228,440 241,442 243,438 251,443 252,451 242,466 242,469 246,471 250,467 262,470 266,479 264,485 260,485 253,495 251,502 243,505 231,500 225,493 223,486Z","হবিগঞ্জ":"M387,292 394,287 397,280 404,274 405,269 411,264 433,268 447,266 446,270 449,275 446,279 447,283 442,290 443,300 441,303 444,311 443,322 446,332 445,341 439,345 415,341 414,358 404,355 405,350 401,342 400,336 402,327 392,323 388,318 390,313 395,311 395,298 397,294Z","জামালপুর":"M205,212 213,193 219,191 215,177 222,173 221,167 227,169 230,185 234,186 238,184 242,185 237,191 235,197 238,201 236,209 240,216 236,222 238,228 244,234 272,239 271,246 265,253 259,251 252,254 248,259 241,257 236,259 237,266 226,281 224,280 221,274 224,265 222,256 215,253 209,241 210,229Z","যশোর":"M110,484 114,482 113,472 117,470 122,461 116,455 117,449 123,447 124,442 133,437 137,438 137,444 143,449 152,448 160,437 168,445 179,451 181,455 179,467 176,468 176,473 179,474 182,471 184,480 189,481 196,489 190,495 182,486 180,490 171,497 171,508 162,505 147,512 141,496 130,493 128,496 119,497 112,493Z","ঝালকাঠি":"M251,568 252,558 261,556 256,550 255,540 261,538 260,531 265,528 273,514 279,518 282,526 293,531 295,539 291,542 287,541 273,551 270,560 260,571 255,572Z","ঝিনাইদহ":"M92,446 99,438 107,435 112,435 119,430 122,422 121,415 127,412 130,404 130,393 135,389 136,385 145,391 159,386 174,399 166,416 165,426 159,434 159,441 153,447 144,450 138,445 135,447 136,443 134,440 127,441 125,448 120,449 115,456 108,455 104,457 95,452Z","জয়পুরহাট":"M119,205 124,190 133,188 141,192 147,190 152,193 152,200 162,212 154,223 152,231 141,230 140,240 131,244 128,242 130,220 126,217 124,220 122,218Z","খাগড়াছড়ি":"M454,487 460,481 461,476 466,474 460,445 467,439 470,433 480,427 485,421 481,396 483,389 486,390 489,397 497,401 502,413 505,429 496,438 503,444 504,459 510,472 498,477 503,491 497,494 486,508 489,521 484,526 475,525 473,518 467,514 464,516 459,504 454,500Z","খুলনা":"M157,544 160,540 158,536 160,522 164,525 167,521 164,514 159,510 158,506 163,504 169,505 170,496 180,490 181,484 184,484 189,494 194,492 197,487 202,490 207,488 219,490 214,508 211,510 207,518 202,517 201,524 193,536 204,568 199,580 199,584 194,590 199,600 194,615 189,618 189,627 186,629 184,637 186,644 177,653 173,651 166,637 175,629 163,606 160,605 168,591 158,567 160,553Z","কিশোরগঞ্জ":"M317,292 321,289 328,293 333,287 336,289 343,288 347,278 351,276 360,274 369,276 372,272 381,275 384,271 390,271 397,280 393,289 396,293 399,305 396,308 397,313 393,314 392,318 381,323 379,327 374,327 368,333 368,336 375,343 365,350 362,345 350,340 350,337 343,329 341,322 335,324 327,321 323,310 326,300 319,296Z","কুড়িগ্রাম":"M183,117 192,115 194,107 186,95 191,89 195,93 198,93 198,88 195,85 200,86 202,83 199,69 205,63 210,62 212,68 218,72 225,86 235,100 228,116 230,125 228,128 235,143 228,170 224,169 222,174 218,175 216,173 213,173 211,170 213,165 209,160 210,155 193,147 194,141 191,140 190,132Z","কুষ্টিয়া":"M92,340 98,336 97,329 107,339 130,339 137,357 148,361 150,356 155,356 161,366 167,371 172,370 167,388 163,389 155,386 145,391 143,395 139,390 132,395 127,383 124,380 118,383 118,378 112,377 112,373 109,370 113,369 112,365 97,360 97,349Z","লক্ষ্মীপুর":"M326,488 328,479 337,479 343,475 350,464 356,463 363,466 358,482 368,488 369,491 367,501 363,505 359,512 370,524 371,527 368,532 371,542 350,528 337,503 333,503ZM356,543 363,545 366,548 360,551Z","লালমনিরহাট":"M117,40 124,33 133,40 140,42 141,50 145,51 146,57 151,61 147,63 146,68 148,74 156,77 172,91 180,87 182,91 187,93 193,106 197,108 193,117 186,118 183,121 175,119 163,107 146,98 140,89 140,74 131,68 132,64 128,57 120,55Z","মাদারীপুর":"M241,470 242,465 251,453 252,441 259,442 262,426 271,420 282,427 278,432 280,436 278,438 277,450 284,466 291,467 291,478 287,480 287,488 277,490 277,480 275,478 269,478 263,482 260,471 254,472 250,468 247,471Z","মাগুরা":"M158,436 160,428 165,426 165,415 169,410 173,399 178,396 186,403 186,407 194,419 201,424 201,441 206,446 198,443 192,449 188,448 183,452 180,452 173,447 170,448Z","মানিকগঞ্জ":"M211,363 213,355 217,352 223,350 224,356 230,358 246,350 255,355 255,358 258,360 258,365 267,376 278,376 276,387 279,392 265,389 262,392 255,392 250,402 241,400 236,397 221,377 212,372Z","মৌলভীবাজার":"M441,307 445,282 442,278 447,276 448,273 456,277 463,271 468,269 491,269 492,263 497,258 498,254 510,253 517,246 521,246 524,258 519,269 516,285 514,289 508,288 509,299 503,305 488,305 488,313 484,309 480,311 481,320 477,337 475,337 469,328 461,325 459,327 460,336 445,332 442,324 444,311Z","মেহেরপুর":"M76,383 79,380 78,373 90,370 97,365 97,360 105,358 114,367 115,372 107,385 104,386 102,394 88,401 85,406 78,407 76,402 78,386Z","মুন্সীগঞ্জ":"M268,417 279,400 283,397 290,402 296,400 304,412 314,411 316,408 327,404 334,418 331,421 325,420 319,422 313,436 303,431 297,433 278,425Z","ময়মনসিংহ":"M258,252 267,251 272,239 277,238 277,218 281,213 280,198 288,198 301,205 310,201 322,200 321,220 316,219 311,224 314,237 323,250 334,250 336,259 333,261 333,267 347,279 344,288 338,289 335,293 333,291 328,294 321,290 318,292 319,296 326,300 324,310 327,321 323,320 317,322 310,314 303,310 297,318 280,317 276,309 278,302 274,296 275,291 270,287 264,277 266,272 265,266Z","নওগাঁ":"M55,247 67,239 66,235 62,234 60,230 56,228 62,220 64,204 62,196 78,200 94,197 104,201 110,196 120,202 122,216 131,218 127,253 139,252 141,258 147,258 147,260 145,269 141,274 141,284 135,285 121,278 117,271 108,269 104,266 95,269 94,272 86,274 83,265 78,266 68,259 64,259 63,254 58,254 60,248Z","নড়াইল":"M174,468 179,462 180,452 186,446 191,448 196,444 201,443 209,449 211,462 221,462 214,473 220,484 224,486 225,493 222,490 208,489 202,491 198,488 194,488 189,481 184,481 181,475 175,474Z","নারায়ণগঞ্জ":"M300,411 300,406 304,402 303,397 309,392 305,383 307,378 305,375 312,368 326,372 338,382 335,389 337,398 326,398 324,405 316,409 318,415 311,411 302,413Z","নরসিংদী":"M316,366 322,365 327,352 325,341 329,341 331,337 331,323 342,323 348,334 353,336 353,341 358,345 362,344 367,351 365,359 358,372 341,373 341,380 337,386 335,381 327,381 322,376 320,371Z","নাটোর":"M110,310 117,302 115,286 123,283 125,278 138,284 141,280 141,271 146,265 148,265 156,275 161,272 168,276 169,283 162,297 167,310 155,327 148,332 132,336 130,339 121,338 114,342 112,340 114,336 112,333 113,325 118,321 116,317 111,315Z","চাঁপাইনবাবগঞ্জ":"M10,267 17,260 17,254 28,242 26,232 36,229 46,239 50,232 56,228 60,228 62,232 68,234 68,239 62,251 68,254 70,267 62,269 60,274 46,281 46,291 49,296 44,300 26,288Z","নেত্রকোণা":"M308,223 309,220 319,218 322,201 326,198 335,202 342,199 351,203 364,201 363,209 366,214 362,222 365,234 370,237 378,237 384,245 388,246 388,258 392,261 396,259 398,266 393,272 386,272 381,276 377,274 360,276 344,279 333,267 332,251 316,248 317,241 313,238Z","নীলফামারী":"M97,92 101,86 100,82 103,77 102,69 104,64 100,62 100,53 104,52 109,61 117,55 120,56 124,61 131,61 133,69 141,74 140,88 146,98 141,100 143,108 140,116 126,118 123,127 117,128 108,117 104,103 98,101Z","নোয়াখালী":"M355,482 356,476 366,468 379,476 388,474 400,478 400,497 404,499 409,497 409,510 419,517 411,519 409,529 403,532 409,544 409,550 403,553 398,546 394,548 385,558 380,555 367,533 370,525 366,523 365,517 355,510 360,509 362,504 366,502 368,491ZM360,551 366,548 365,555 373,557 375,563 386,567 390,566 391,569 391,584 388,594 378,604 378,609 376,612 367,613 366,611 365,607 372,597 371,592 376,589 377,581 373,579 370,585 371,571Z","পাবনা":"M129,336 132,333 136,335 147,332 155,327 163,311 173,308 179,313 180,319 191,329 193,337 211,347 215,353 212,356 212,363 217,376 209,380 197,380 185,376 175,367 166,371 164,369 160,371 154,358 147,361 136,356Z","পঞ্চগড়":"M47,66 51,63 53,54 64,44 66,46 70,44 65,32 55,30 52,35 49,30 58,10 61,21 67,22 77,32 84,31 85,36 93,42 93,47 98,48 100,60 105,65 102,85 99,90 89,91 84,86 86,81 84,77 75,70 68,66 52,69Z","পটুয়াখালী":"M259,636 262,626 273,612 271,605 273,604 278,612 281,612 289,601 291,592 291,587 287,584 283,586 279,582 276,588 268,584 265,571 270,571 275,558 290,554 292,550 300,553 304,546 307,546 315,539 326,557 328,572 327,579 318,596 318,612 322,622 321,626 306,642 306,647 304,639 299,636 296,635 294,638 288,636 284,631 277,640 271,643 261,640Z","পিরোজপুর":"M232,525 238,520 237,515 242,508 241,503 253,503 258,513 271,519 261,531 261,538 256,541 258,550 265,553 261,558 253,560 255,575 252,578 251,586 239,595 235,596 232,584 237,568 233,562 237,557 235,551 240,549 244,540 239,537 239,532Z","রাজবাড়ী":"M165,389 173,366 191,378 209,380 221,376 222,381 233,391 230,394 225,392 224,396 217,399 216,404 219,407 218,409 198,407 194,412 185,407 186,403 178,397 171,398Z","রাজশাহী":"M44,300 47,296 45,281 58,275 59,270 69,261 83,262 85,271 88,272 98,265 101,267 105,265 108,268 118,271 121,277 124,278 124,283 117,292 116,307 111,310 119,322 114,327 114,332 117,335 112,340 100,333 97,329 97,319 93,314 78,313 75,316 72,310 62,305 52,306Z","রাঙ্গামাটি":"M480,527 488,521 486,507 502,491 497,476 509,471 504,459 503,444 494,438 505,429 498,398 506,389 509,389 514,394 520,391 523,394 522,401 537,454 531,457 532,471 535,478 534,493 542,499 546,517 550,520 552,529 552,544 561,595 558,603 564,634 562,636 559,632 553,618 544,583 532,572 522,570 513,573 504,571 500,564 504,558 500,541 496,537 490,537 492,547 486,553Z","রংপুর":"M121,131 122,118 139,114 141,109 142,98 146,98 164,107 175,119 184,121 189,126 193,139 188,148 185,146 179,148 178,152 183,156 182,160 176,164 170,176 170,184 163,185 157,182 153,174 145,170 141,162 140,149 131,145Z","সাতক্ষীরা":"M116,497 126,496 128,493 142,493 146,499 145,506 152,510 159,507 169,521 164,528 164,535 157,544 159,551 163,554 158,560 161,574 167,579 165,583 166,592 161,597 161,603 164,605 162,610 172,629 167,632 163,642 164,658 160,661 154,661 156,654 151,642 145,644 146,651 143,653 134,644 136,635 133,627 138,627 140,622 140,614 135,604 138,599 137,592 128,579 126,563 128,555 124,545 121,543 120,531 123,525 118,517 125,506 118,501Z","শরীয়তপুর":"M275,432 285,426 297,432 308,433 319,440 320,442 313,447 322,458 313,476 309,477 307,484 298,485 297,480 289,476 290,469 284,466 276,451 278,445Z","শেরপুর":"M234,221 238,216 235,199 237,190 245,184 262,194 280,198 280,210 285,213 277,219 277,227 280,231 275,239 243,234 241,230 237,229Z","সিরাজগঞ্জ":"M158,299 170,281 184,283 200,282 200,275 195,274 195,263 204,264 210,252 221,254 225,266 221,275 223,280 219,286 218,298 224,319 223,327 227,337 227,346 215,353 208,345 196,340 192,337 190,329 185,328 180,322 178,313 173,309 166,309 163,305 162,300Z","সুনামগঞ্জ":"M360,214 363,212 364,201 377,198 401,197 427,206 442,201 445,207 454,205 457,215 452,216 450,220 454,231 452,234 452,241 448,244 450,255 446,266 438,270 429,268 422,269 413,265 406,270 404,277 397,280 393,279 390,272 395,268 396,264 386,260 386,253 383,249 380,239 376,237 371,239 363,234Z","সিলেট":"M444,272 448,259 445,253 453,229 448,224 449,219 455,214 453,203 456,204 459,201 497,200 507,206 511,206 517,212 529,214 539,220 540,227 547,231 547,240 539,243 535,243 524,236 519,237 518,247 513,250 512,254 499,256 492,269 484,271 468,269 456,277Z","টাঙ্গাইল":"M217,287 229,274 235,265 234,258 241,256 246,259 252,253 258,252 261,257 265,259 266,272 265,277 268,284 278,292 275,296 279,300 277,309 285,319 283,325 276,333 276,341 271,343 266,350 262,352 258,350 248,355 244,353 231,359 220,358 228,343 226,336 222,333 224,319 219,309 221,304Z","ঠাকুরগাঁও":"M19,104 29,89 28,81 30,74 38,68 71,67 84,76 86,81 82,88 75,91 73,99 67,111 61,111 56,115 56,125 61,130 60,136 57,136 39,119 27,122 23,119Z"},"v":{"rangpur":"M19,104 29,89 28,81 30,74 50,64 51,56 64,44 66,46 70,44 65,32 54,30 52,35 49,30 58,10 61,21 67,22 77,32 84,31 85,36 93,42 93,47 97,47 100,53 107,54 109,61 113,56 120,55 117,40 124,33 133,40 139,41 141,50 145,51 146,57 151,61 147,63 146,68 148,75 156,77 172,92 179,86 184,93 191,89 197,93 198,88 195,85 200,86 202,83 199,69 205,63 210,62 212,68 218,72 225,86 235,100 228,116 230,125 228,128 235,143 231,163 228,170 224,169 217,177 219,187 219,193 213,194 207,205 207,217 191,219 178,215 175,218 167,209 162,212 159,211 151,200 152,193 140,192 115,181 106,170 109,162 105,157 93,162 82,157 74,157 68,148 62,146 63,137 57,136 40,119 27,122 23,119Z","rajshahi":"M10,267 17,260 17,254 28,242 26,232 36,229 41,237 46,239 50,232 56,229 62,220 64,204 62,196 78,200 94,197 104,201 110,196 119,201 124,190 133,188 141,192 147,190 152,193 152,200 161,212 168,208 174,215 178,213 190,218 206,218 211,237 209,242 216,250 216,253 222,255 225,266 221,275 223,280 219,286 218,298 228,343 223,350 212,356 213,370 217,376 209,380 197,380 185,376 175,367 166,371 164,369 160,371 154,357 148,361 138,358 130,339 121,338 114,342 103,337 97,329 97,319 94,314 78,313 75,316 72,310 62,305 50,305 41,297 33,294Z","mymensingh":"M205,212 213,193 219,191 215,177 222,173 221,167 228,170 227,177 231,186 245,184 262,194 288,198 301,205 310,201 324,201 328,198 333,202 342,199 351,203 364,201 363,209 366,214 362,222 365,234 370,237 378,237 384,245 388,246 388,258 392,261 396,259 398,266 393,272 386,272 381,276 377,274 348,278 344,288 338,289 335,293 332,291 328,294 319,290 318,295 326,300 324,310 327,321 323,320 317,322 310,314 303,310 297,318 288,316 284,318 276,309 278,302 274,296 275,291 270,287 264,277 266,272 265,266 263,259 260,258 258,252 252,254 246,260 241,257 236,259 237,266 226,281 224,280 221,274 224,265 222,256 215,253 209,241 210,229Z","sylhet":"M360,214 363,212 364,201 377,198 401,197 427,206 442,201 445,207 459,201 496,199 511,206 517,212 529,214 539,220 539,227 547,231 548,237 547,241 536,243 524,236 519,237 518,243 521,246 524,258 519,269 516,285 514,289 508,288 509,299 503,305 488,305 488,313 483,309 480,311 481,320 477,336 475,337 469,328 460,325 459,327 460,336 447,332 445,341 439,345 415,341 416,349 413,358 404,354 405,350 401,342 400,336 401,326 392,323 388,318 390,313 395,310 394,302 397,294 387,292 394,287 396,281 390,274 395,268 396,264 386,260 386,253 383,249 380,239 376,237 371,239 363,234Z","khulna":"M76,383 79,381 79,372 87,371 97,364 97,350 92,340 98,336 97,329 107,339 130,339 137,357 148,361 150,356 155,356 161,366 167,371 172,370 167,391 172,398 178,396 186,403 186,407 193,419 201,424 201,441 209,449 211,461 221,462 214,473 220,484 224,486 225,493 242,504 239,531 240,536 244,539 242,547 245,551 241,558 234,562 237,568 232,581 236,597 230,609 234,628 231,641 227,636 213,638 211,641 213,646 208,649 202,648 201,653 197,654 193,647 192,639 195,634 194,616 189,618 189,627 186,629 184,637 186,644 179,652 173,651 171,645 165,639 163,642 164,658 154,662 156,654 151,643 145,644 146,651 143,653 134,644 136,635 133,627 139,626 140,619 135,604 138,599 137,591 128,579 126,563 128,555 124,545 121,543 120,531 123,526 118,517 125,506 112,493 110,484 114,482 113,472 119,468 122,460 117,455 104,457 95,452 92,446 100,437 101,425 88,414 85,406 78,407 76,401 78,386Z","dhaka":"M165,389 173,366 191,378 209,380 216,377 212,372 212,356 222,351 228,343 226,336 222,333 224,319 219,309 220,304 217,287 229,274 235,265 234,258 241,256 246,259 252,253 258,252 265,259 266,272 264,277 268,284 278,292 275,296 279,300 277,309 284,318 288,316 297,317 302,310 312,315 317,322 325,320 323,310 326,300 319,296 317,292 321,289 328,293 333,287 335,289 343,288 347,278 351,276 360,274 369,276 372,272 381,275 384,271 390,271 397,280 393,289 396,293 399,305 396,308 397,313 393,314 392,318 386,322 380,323 379,327 374,327 368,333 368,336 374,340 375,344 366,352 365,359 359,370 357,372 352,371 341,373 341,380 335,388 337,398 330,397 325,399 325,404 327,405 334,419 331,421 326,420 320,421 314,433 314,437 320,442 314,444 313,447 322,458 313,476 309,477 306,484 298,485 297,480 289,478 287,488 277,490 276,479 269,477 256,490 250,503 243,505 231,500 225,493 223,486 209,469 211,468 215,470 217,466 215,463 211,463 210,454 205,454 205,449 201,441 201,423 192,419 188,423 190,415 185,407 186,403 178,397 171,398Z","chattogram":"M313,436 318,426 318,421 333,420 331,412 326,410 325,398 337,398 335,388 340,380 340,373 358,372 365,358 366,352 375,344 367,334 379,323 389,320 400,325 405,320 408,322 406,331 403,331 401,336 406,350 405,358 401,360 402,365 397,368 399,376 395,389 389,388 387,392 388,395 394,396 393,400 388,400 388,406 398,421 402,435 407,438 405,443 408,464 413,477 417,475 414,461 418,448 423,451 429,461 436,489 444,490 446,487 457,485 461,476 466,474 460,445 467,439 470,433 480,427 485,421 481,396 483,390 486,390 489,397 496,401 508,389 514,394 519,391 523,394 522,401 537,454 531,457 532,471 535,478 534,493 542,499 546,517 550,520 552,529 552,544 561,595 558,603 564,633 561,642 561,670 570,710 560,715 555,699 541,699 540,692 534,685 530,686 528,692 522,693 519,700 513,704 515,717 510,724 520,739 520,755 531,781 526,778 510,745 495,725 494,709 490,699 482,686 476,684 469,677 472,674 470,667 474,663 471,654 468,653 470,629 473,626 476,629 477,626 473,616 472,603 460,580 453,552 436,530 421,516 410,519 418,528 416,534 412,536 411,547 409,550 403,553 398,546 393,548 387,557 382,557 373,544 350,528 337,503 333,503 326,484 321,484 314,478 317,470 323,473 326,471 325,462 321,460 320,456 324,452 318,447 320,442ZM419,548 419,538 424,537 436,555 437,563 432,565 426,564ZM356,543 365,547 366,549 365,554 373,557 375,563 386,567 390,566 391,569 391,584 388,594 378,604 379,609 376,612 367,613 365,607 372,597 371,592 376,589 377,581 373,579 370,585 371,570Z","barishal":"M232,525 238,520 237,515 242,508 241,503 250,503 256,489 263,484 265,479 274,476 277,480 277,487 281,489 287,487 287,478 295,478 299,480 300,484 304,485 308,482 307,477 313,476 321,484 317,489 322,501 329,507 331,517 336,521 338,530 335,530 334,533 340,539 341,547 352,560 358,571 363,569 360,557 363,556 367,565 368,571 371,575 370,585 367,589 371,593 366,593 359,607 355,610 354,603 360,591 356,589 356,579 351,579 346,600 339,610 343,613 343,616 340,618 335,615 326,630 322,631 319,627 316,635 306,642 306,647 304,639 299,636 296,635 294,638 288,636 283,631 275,642 270,643 262,640 258,635 252,631 253,619 249,618 246,623 242,623 237,607 234,605 237,604 238,599 232,584 237,568 233,562 237,557 235,551 240,549 244,540 239,537 239,532ZM359,557 356,557 356,553 350,547 350,541 356,543 361,552 358,553ZM334,634 337,626 342,625 349,615 353,620 348,632 341,635Z"},"lab":{"rangpur":[125,114],"rajshahi":[122,284],"mymensingh":[297,245],"sylhet":[454,277],"khulna":[172,496],"dhaka":[277,378],"chattogram":[503,550],"barishal":[279,561]},"c":{"বাগেরহাট":[221,571],"বান্দরবান":[534,646],"বরগুনা":[266,594],"বরিশাল":[295,517],"ভোলা":[342,568],"বগুড়া":[168,246],"ব্রাহ্মণবাড়িয়া":[382,360],"চাঁদপুর":[348,454],"চট্টগ্রাম":[480,561],"চুয়াডাঙ্গা":[107,407],"কুমিল্লা":[378,430],"কক্সবাজার":[500,704],"ঢাকা":[292,383],"দিনাজপুর":[96,140],"ফরিদপুর":[233,424],"ফেনী":[417,483],"গাইবান্ধা":[193,179],"গাজীপুর":[298,343],"গোপালগঞ্জ":[237,472],"হবিগঞ্জ":[420,311],"জামালপুর":[222,224],"যশোর":[147,474],"ঝালকাঠি":[271,543],"ঝিনাইদহ":[144,421],"জয়পুরহাট":[140,216],"খাগড়াছড়ি":[484,458],"খুলনা":[181,568],"কিশোরগঞ্জ":[360,311],"কুড়িগ্রাম":[206,119],"কুষ্টিয়া":[132,362],"লক্ষ্মীপুর":[351,502],"লালমনিরহাট":[148,77],"মাদারীপুর":[264,455],"মাগুরা":[183,424],"মানিকগঞ্জ":[242,376],"মৌলভীবাজার":[474,291],"মেহেরপুর":[93,382],"মুন্সীগঞ্জ":[301,417],"ময়মনসিংহ":[299,260],"নওগাঁ":[98,240],"নড়াইল":[196,468],"নারায়ণগঞ্জ":[322,392],"নরসিংদী":[345,354],"নাটোর":[140,303],"চাঁপাইনবাবগঞ্জ":[41,264],"নেত্রকোণা":[347,239],"নীলফামারী":[120,90],"নোয়াখালী":[387,513],"পাবনা":[169,344],"পঞ্চগড়":[78,51],"পটুয়াখালী":[305,593],"পিরোজপুর":[248,549],"রাজবাড়ী":[198,389],"রাজশাহী":[81,300],"রাঙ্গামাটি":[515,512],"রংপুর":[160,141],"সাতক্ষীরা":[145,577],"শরীয়তপুর":[299,456],"শেরপুর":[260,212],"সিরাজগঞ্জ":[192,303],"সুনামগঞ্জ":[415,238],"সিলেট":[484,238],"টাঙ্গাইল":[249,306],"ঠাকুরগাঁও":[46,101]}};
+const DISTRICTS = DIVISIONS.flatMap(v=>v.d).sort((a,b)=>a.localeCompare(b,"bn"));
+const DIV_OF = {}; DIVISIONS.forEach(v=>v.d.forEach(x=>DIV_OF[x]=v.id));
+const RANKS = ["Master","Chief Officer","2nd Officer","3rd Officer","Deck Cadet","Chief Engineer","2nd Engineer","3rd Engineer","4th Engineer","Engine Cadet","ETO","Electro Cadet","Rating","অন্যান্য"];
+const BLOOD = ["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const INSTITUTES = ["বাংলাদেশ মেরিন একাডেমি, চট্টগ্রাম","মেরিন একাডেমি, পাবনা","মেরিন একাডেমি, বরিশাল","মেরিন একাডেমি, সিলেট","মেরিন একাডেমি, রংপুর","মেরিন ফিশারিজ একাডেমি","ন্যাশনাল মেরিটাইম ইনস্টিটিউট","বেসরকারি মেরিন একাডেমি","অন্যান্য"];
+const DEPT = {nautical:"নটিক্যাল (ডেক)",engine:"ইঞ্জিন"};
+const STATUS = {onboard:"জাহাজে",ashore:"ডাঙায়"};
+const TRIP = {d3:"৩ দিন",c1:"১ চিল্লা",c3:"৩ চিল্লা",saal:"এক সাল",foreign:"বিদেশ সফর"};
+const TRIP_SUB = {d3:"",c1:"৪০ দিন",c3:"৪ মাস",saal:"১ বছর",foreign:""};
+const MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const METHODS = {mobile:"মোবাইল",email:"ইমেইল",whatsapp:"WhatsApp",cdc:"CDC No",cadet:"Cadet No"};
+const NOTICE_CAT = {urgent:["জরুরি","warn"],general:["সাধারণ",""],blood:["রক্তদান","warn"]};
+const EVENT_TYPE = {ijtema:"ইজতেমা",jor:"জোড়",mashwara:"মাশওয়ারা",other:"অন্যান্য"};
+const PREF_CONTACT = {call:"কল",whatsapp:"WhatsApp",email:"ইমেইল"};
+const COLS = ["members","notices","events","library","rsvp","qa","experiences","admins"];
+const DBPATH = {members:"members",notices:"content/admin/notices",events:"content/admin/events",library:"content/admin/library",rsvp:"rsvp",qa:"qa",experiences:"experiences",admins:"admins"};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BN = "০১২৩৪৫৬৭৮৯";
+const bn = v => String(v==null?"":v).replace(/[0-9]/g,d=>BN[d]);
+const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clone = o => JSON.parse(JSON.stringify(o||{}));
+const todayStr = () => new Date().toISOString().slice(0,10);
+const safeUrl = u => (typeof u==="string" && /^https:\/\//i.test(u.trim())) ? u.trim() : "";
+const safeImg = u => (typeof u==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(u)) ? u : "";
+const digits = s => String(s||"").replace(/[^\d+]/g,"");
+function fmtDate(s){ if(!s) return ""; const [y,m,d]=s.split("-").map(Number); if(!y) return ""; return bn(d)+" "+MONTHS[(m||1)-1]+" "+bn(y); }
+function ago(t){ if(!t) return ""; const d=new Date(t); return fmtDate(d.toISOString().slice(0,10)); }
+function initials(n){ n=String(n||"").trim(); return n ? esc(n.replace(/^(মোঃ|মোহাম্মদ|মুহাম্মদ|মো\.)\s*/,"").charAt(0)) : "?"; }
+let toastT;
+function toast(msg){ clearTimeout(toastT); let t=document.querySelector(".toast"); if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t);} t.textContent=msg; toastT=setTimeout(()=>t.remove(),2600); }
+
+/* ---------- state ---------- */
+const S = {mode:"loading", db:null, data:{}, meId:null, admin:false, localAdmin:false, loaded:new Set(), slow:false, readOnly:false,
+  ui:{q:"",filters:{},sheet:null,mapDiv:null,mapDist:null,eventsTab:"up",deen:null,profileTab:"p",draft:null,step:1,editing:false,errors:{}}};
+COLS.forEach(c=>S.data[c]={});
+const PREFS_KEY="mtb-prefs-v1", LS_KEY="mtb-data-v1", DRAFT_KEY="mtb-draft-v1";
+let PREFS={theme:"light",saver:false};
+try{ PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem(PREFS_KEY)||"{}")); }catch(e){}
+if(PREFS.theme!=="dark") PREFS.theme="light";
+function savePrefs(){ try{localStorage.setItem(PREFS_KEY,JSON.stringify(PREFS));}catch(e){} applyTheme(); }
+function applyTheme(){ document.documentElement.setAttribute("data-theme",PREFS.theme==="dark"?"dark":"light"); document.body && document.body.classList.toggle("saver",!!PREFS.saver); }
+const isDark = () => PREFS.theme==="dark";
+applyTheme();
+
+/* ---------- storage: shared db, or this device ---------- */
+function lsLoad(){ try{ const o=JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(o){ COLS.forEach(c=>S.data[c]=o[c]||{}); if(o.meId && !S.session) setSession({t:"m",id:o.meId}); } }catch(e){} }
+function lsSave(){ try{ const o={}; COLS.forEach(c=>o[c]=S.data[c]); localStorage.setItem(LS_KEY,JSON.stringify(o)); }catch(e){ toast("এই ব্রাউজারে তথ্য সংরক্ষণ করা যাচ্ছে না"); } }
+async function put(col,id,data){
+  if(S.mode==="db"){
+    try{ await S.db.collection(DBPATH[col]).doc(id).set(data); return true; }
+    catch(e){ return writeFail(e); }
+  }
+  S.data[col][id]=data; lsSave(); render(); return true;
+}
+async function del(col,id){
+  if(S.mode==="db"){
+    try{ await S.db.collection(DBPATH[col]).doc(id).delete(); return true; }
+    catch(e){ return writeFail(e); }
+  }
+  delete S.data[col][id]; lsSave(); render(); return true;
+}
+function writeFail(e){
+  const c=e&&e.code;
+  if(c==="quota_exceeded") toast("ডাটাবেস পূর্ণ হয়ে গেছে; পুরনো তথ্য মুছে আবার চেষ্টা করুন");
+  else if(c==="invalid_argument"){ toast("এই তথ্য পরিবর্তনের অনুমতি আপনার নেই"); }
+  else toast("সংরক্ষণ হয়নি; ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন");
+  return false;
+}
+const list = c => Object.entries(S.data[c]||{}).map(([id,v])=>Object.assign({},v,{id}));
+const me = () => S.meId ? (S.data.members[S.meId] ? Object.assign({},S.data.members[S.meId],{id:S.meId}) : null) : null;
+const isAdmin = () => !!(S.session && S.session.t==="a");
+const isSuper = () => { const a=S.session&&S.session.t==="a"&&S.data.admins[S.session.id]; return !!(a && a.role==="super"); };
+const isApproved = () => { const m=me(); return !!(m && m.approved); };
+const canBrowse = () => isAdmin();
+
+/* ---------- accounts & sessions ---------- */
+const SESSION_KEY="mtb-session-v1";
+function setSession(sess,persist=true){ S.session=sess||null; S.meId = S.session&&S.session.t==="m" ? S.session.id : null; try{ localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); if(sess) (persist?localStorage:sessionStorage).setItem(SESSION_KEY,JSON.stringify(sess)); }catch(e){} }
+function loadSession(){ let s=null; try{ s=JSON.parse(localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)||"null"); }catch(e){} S.session=s; S.meId = s&&s.t==="m" ? s.id : null; }
+const loggedIn = () => !!S.session;
+const myAdmin = () => S.session&&S.session.t==="a" ? Object.assign({},S.data.admins[S.session.id]||{},{id:S.session.id}) : null;
+const normId = v => { let s=String(v||"").replace(/[০-৯]/g,c=>BN.indexOf(c)).trim().toLowerCase().replace(/[\s\-()]/g,""); if(/^\+?8801\d{9}$/.test(s)) s=s.replace(/^\+?88/,""); return s; };
+function findMember(idv){ const n=normId(idv); if(!n) return null; return list("members").find(m=>[m.loginId,m.mobile,m.whatsapp,m.email,m.cdc,m.cadet].some(x=>x && normId(x)===n)) || null; }
+function fallbackHash(str){ let h1=0xdeadbeef,h2=0x41c6ce57; for(let i=0;i<str.length;i++){ const c=str.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return "f"+(h2>>>0).toString(16)+(h1>>>0).toString(16); }
+async function hashPw(pw,salt){ const str=salt+"|"+String(pw); try{ if(window.crypto&&crypto.subtle){ const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join(""); } }catch(e){} return fallbackHash(str); }
+async function makePw(pw){ const salt=newId(); return {pwSalt:salt,pwHash:await hashPw(pw,salt)}; }
+async function checkPw(rec,pw){ if(rec.pwHash) return (await hashPw(pw,rec.pwSalt||""))===rec.pwHash; if(rec.pw!=null) return String(rec.pw)===String(pw); return false; }
+function checkSessionValid(){
+  if(!S.session) return;
+  const col=S.session.t==="m"?"members":"admins";
+  const ready = S.mode==="local" || S.loaded.has(col);
+  if(ready && !S.data[col][S.session.id]){ setSession(null); }
+}
+async function init(){
+  loadSession();
+  let db=null, user=null;
+  if(window.claude && typeof window.claude.use==="function"){
+    try{ db = await window.claude.use("db"); }catch(e){ db=null; }
+  }
+  if(db){
+    S.mode="db"; S.db=db;
+    try{ user = await window.claude.use("user"); }catch(e){}
+    if(user){ try{ const w=await user.can("data.write"); if(w===false) S.readOnly=true; }catch(e){} }
+    const slowT=setTimeout(()=>{ S.slow=true; render(); },10000);
+    COLS.forEach(c=>{
+      S.db.collection(DBPATH[c]).onSnapshot(snap=>{
+        const o={}; snap.docs.forEach(d=>{ o[d.id]=d.data(); });
+        S.data[c]=o;
+        if(!snap.metadata.fromCache){ S.loaded.add(c); if(S.loaded.size===COLS.length){ clearTimeout(slowT); S.slow=false; S.lastSync=Date.now(); } }
+        scheduleRender();
+      }, err=>{ clearTimeout(slowT); S.slow=false; S.loadError=true; scheduleRender(); });
+    });
+  } else {
+    S.mode="local"; lsLoad();
+  }
+  try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null"); if(d && d.draft){ S.ui.draft=d.draft; S.ui.step=d.step||1; } }catch(e){}
+  window.addEventListener("hashchange",()=>{ closeAll(); render(); window.scrollTo(0,0); });
+  window.addEventListener("online",render); window.addEventListener("offline",render);
+  render();
+}
+let rT=null;
+function isTyping(){ const a=document.activeElement; const v=document.getElementById("view"); return !!(a && v && v.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
+function scheduleRender(){ if(rT) return; rT=requestAnimationFrame(()=>{ rT=null; if(isTyping()){ S.deferred=true; return; } render(); }); }
+document.addEventListener("focusout",()=>{ setTimeout(()=>{ if(S.deferred && !isTyping()){ S.deferred=false; render(); } },0); });
+
+/* ---------- icons ---------- */
+const I = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>'
+};
+const ic = (n,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${I[n]||""}</svg>`;
+const WAVES = `<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q25 18 50 30 T100 30 T150 30 T200 30 T250 30 T300 30 T350 30 T400 30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M0 46 Q25 34 50 46 T100 46 T150 46 T200 46 T250 46 T300 46 T350 46 T400 46" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+
+/* ---------- shell ---------- */
+const ROUTES = {
+  welcome:{t:"স্বাগতম",nav:false}, join:{t:"নিবন্ধন",nav:false}, login:{t:"লগইন",nav:false}, adminlogin:{t:"অ্যাডমিন লগইন",nav:false},
+  home:{t:"হোম"}, search:{t:"ভাই খুঁজুন",admin:true}, map:{t:"দেশজুড়ে আমাদের সাথীরা",admin:true}, notices:{t:"নোটিশ বোর্ড"},
+  profile:{t:"আমার প্রোফাইল"}, journey:{t:"আমার তাবলীগ সফর"}, events:{t:"ইভেন্ট"}, deen:{t:"দ্বীন ও ক্যারিয়ার",admin:true},
+  prefs:{t:"সেটিংস"}, admin:{t:"অ্যাডমিন প্যানেল",admin:true}
+};
+function route(){
+  let r=(location.hash||"").replace(/^#/,"");
+  const PUBLIC=["welcome","join","login","adminlogin"];
+  if(!ROUTES[r]) r = loggedIn() ? "home" : "welcome";
+  if(!loggedIn() && !PUBLIC.includes(r)) r="welcome";
+  if(loggedIn() && ["welcome","login","adminlogin"].includes(r)) r="home";
+  if(r==="join" && isAdmin()) r="home";
+  if(ROUTES[r].admin && !isAdmin()) r="home";
+  return r;
+}
+function go(r){ if(location.hash==="#"+r){ render(); window.scrollTo(0,0);} else location.hash=r; }
+
+function render(){
+  const root=document.getElementById("root");
+  if(S.mode==="loading"){ return; }
+  checkSessionValid();
+  // keep focus & caret across re-renders
+  const ae=document.activeElement; let keep=null;
+  if(ae && ae.id && root.contains(ae)){ keep={id:ae.id,s:ae.selectionStart,e:ae.selectionEnd}; }
+  const r=route(); const editingProfile = r==="join" && !!me(); const def = editingProfile ? {t:"প্রোফাইল সম্পাদনা"} : ROUTES[r]; const showNav=def.nav!==false;
+  document.body.classList.toggle("no-nav",!showNav);
+  document.body.classList.toggle("saver",!!PREFS.saver);
+  let banner="";
+  if(!navigator.onLine) banner=`<div class="banner" role="status">আপনি অফলাইনে আছেন। সংরক্ষিত তথ্য দেখানো হচ্ছে।</div>`;
+  else if(S.slow) banner=`<div class="banner" role="status">তথ্য এখনো আসেনি; দেখানো তথ্য পুরনো হতে পারে।</div>`;
+  else if(S.loadError) banner=`<div class="banner" role="status">শেয়ার্ড তথ্য লোড করা যায়নি। পেজটি আবার খুলে দেখুন।</div>`;
+  const header = r==="welcome" ? "" : `<header class="top"><div class="top-in">
+      ${showNav?"":`<button class="icon-btn" data-go="${loggedIn()?"home":"welcome"}" aria-label="ফিরে যান">${ic("back")}</button>`}
+      <h1>${esc(def.t)}<small>Mariner Tablighi Brothers${isAdmin()?" · অ্যাডমিন":""}</small></h1>
+      <button class="icon-btn" data-act="theme-toggle" aria-label="${isDark()?"হালকা মোড":"গাঢ় মোড"}" title="${isDark()?"হালকা মোড":"গাঢ় মোড"}">${ic(isDark()?"sun":"moon")}</button>
+      ${showNav?`<button class="icon-btn" data-act="drawer" aria-label="মেনু খুলুন">${ic("menu")}</button>`:""}
+    </div></header>`;
+  const nav = showNav ? `<nav class="nav" aria-label="প্রধান মেনু"><div class="nav-in" style="grid-template-columns:repeat(${isAdmin()?5:4},1fr)">
+      ${(isAdmin()?[["home","হোম","home"],["search","খুঁজুন","search"],["map","মানচিত্র","map"],["notices","নোটিশ","bell"],["profile","প্রোফাইল","user"]]:[["home","হোম","home"],["notices","নোটিশ","bell"],["events","ইভেন্ট","cal"],["profile","প্রোফাইল","user"]]).map(([k,l,i])=>`<a href="#${k}" ${(r===k||(editingProfile&&k==="profile"))?'aria-current="page"':""}>${ic(i)}<span>${l}</span></a>`).join("")}
+    </div></nav>` : "";
+  let body="";
+  try{ body = VIEWS[r](); }catch(e){ console.error(e); body=`<div class="empty"><strong>কিছু একটা ভুল হয়েছে</strong>পেজটি আবার খুলে দেখুন।</div>`; }
+  root.innerHTML = header + banner + `<main id="view">${body}</main>` + nav;
+  if(keep){ const el=document.getElementById(keep.id); if(el){ el.focus(); try{ if(keep.s!=null) el.setSelectionRange(keep.s,keep.e);}catch(e){} } }
+  if(AFTER[r]) AFTER[r]();
+}
+const AFTER = {};
+
+/* overlay: drawer + sheets */
+function closeAll(){ S.ui.sheet=null; document.getElementById("overlay").innerHTML=""; document.body.style.overflow=""; }
+function openDrawer(){
+  const m=me();
+  const items = isAdmin() ? [["events","ইভেন্ট","cal"],["deen","দ্বীন ও ক্যারিয়ার","book"],["admin","অ্যাডমিন প্যানেল","shield"],["prefs","সেটিংস","gear"]] : [["journey","আমার তাবলীগ সফর","route"],["prefs","সেটিংস","gear"]];
+  document.getElementById("overlay").innerHTML = `<div class="scrim" data-act="close"></div>
+   <nav class="drawer" aria-label="আরও মেনু"><h2>${m?esc(m.name):isAdmin()?esc((myAdmin()||{}).name||"অ্যাডমিন"):"মেনু"}</h2>
+   ${items.map(([k,l,i])=>`<a href="#${k}">${ic(i)}${l}</a>`).join("")}
+   ${loggedIn()?`<button class="link" data-act="logout">${ic("out")}লগআউট</button>`:""}
+   </nav>`;
+  document.body.style.overflow="hidden";
+}
+function sheet(title, html, opts={}){
+  document.getElementById("overlay").innerHTML = `<div class="scrim sheet-scrim" data-act="close"></div>
+   <section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div>
+   <div class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn" data-act="close" aria-label="বন্ধ করুন">${ic("close")}</button></div>
+   <div id="sheet-body">${html}</div></section>`;
+  document.body.style.overflow="hidden";
+  if(opts.mount) opts.mount(document.getElementById("sheet-body"));
+  const f=document.querySelector(".sheet input,.sheet textarea,.sheet select"); if(f && opts.focus!==false) f.focus();
+}
+function refreshSheet(){ const s=S.ui.sheet; if(s && SHEETS[s.kind]) SHEETS[s.kind](s.id,true); }
+/* ---------- shared pieces ---------- */
+function avatar(m,cls=""){ const p=PREFS.saver?"":safeImg(m&&m.photo); return `<div class="av ${cls}">${p?`<img src="${p}" alt="">`:initials(m&&m.name)}</div>`; }
+function memberLoc(m){ if(m.status==="onboard") return "sea"; return m.location || m.presentDistrict || m.permDistrict || ""; }
+function statusTag(m){ return m.status==="onboard" ? `<span class="tag teal">⚓ জাহাজে</span>` : `<span class="tag land">ডাঙায়</span>`; }
+function memberCard(m){
+  const loc=memberLoc(m);
+  return `<button class="m-card" data-member="${esc(m.id)}">${avatar(m)}<div class="grow">
+    <h3>${esc(m.name)}</h3>
+    <p>${esc(m.rank||"")}${m.batch?" · ব্যাচ "+esc(bn(m.batch)):""}${loc&&loc!=="sea"?" · "+esc(loc):""}</p>
+    <div class="tags">${statusTag(m)}${m.dept?`<span class="tag">${esc(DEPT[m.dept]||"")}</span>`:""}${m.blood?`<span class="tag warn">${esc(m.blood)}</span>`:""}${m.approved?"":`<span class="tag flag">অপেক্ষমাণ</span>`}</div>
+  </div></button>`;
+}
+function lockView(msg){
+  const m=me();
+  return `<div class="card lock">${ic("lock")}<h2 style="margin:8px 0 4px;font-size:18px">${m?"অনুমোদনের অপেক্ষায়":"আগে নিবন্ধন করুন"}</h2>
+    <p class="muted">${m?"অ্যাডমিন আপনার CDC/Cadet নম্বর যাচাই করে অনুমোদন দিলে "+msg+" দেখতে পারবেন।":"যাচাইকৃত ভাইরাই "+msg+" দেখতে পারেন।"}</p>
+    ${m?"":`<a class="btn btn-primary" href="#join">নিবন্ধন করুন</a>`}</div>`;
+}
+const approvedMembers = () => list("members").filter(m=>m.approved);
+function upcomingEvents(){ const t=todayStr(); return list("events").filter(e=>(e.end||e.start)>=t).sort((a,b)=>a.start.localeCompare(b.start)); }
+function sortedNotices(){ return list("notices").sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0) || (b.at||0)-(a.at||0)); }
+function noticeItem(n){ const c=NOTICE_CAT[n.category]||NOTICE_CAT.general; return `<button class="list-item" data-notice="${esc(n.id)}"><div class="row" style="margin-bottom:4px">${n.pinned?`<span class="tag flag">📌 পিন করা</span>`:""}<span class="tag ${c[1]}">${c[0]}</span><span class="small muted" style="margin-left:auto">${ago(n.at)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></button>`; }
+function eventItem(e){ const [y,m,d]=(e.start||"").split("-").map(Number); return `<button class="list-item row" data-event="${esc(e.id)}" style="align-items:flex-start"><div class="date-box"><b>${bn(d||"")}</b><span>${m?MONTHS[m-1].slice(0,4):""}</span></div><div class="grow"><h3>${esc(e.name)}</h3><p>${esc(EVENT_TYPE[e.type]||"")} · ${esc(e.place||"")}</p><p class="small">${fmtDate(e.start)}${e.end&&e.end!==e.start?" থেকে "+fmtDate(e.end):""}</p></div></button>`; }
+function tripCounts(m){ const c={d3:0,c1:0,c3:0,saal:0,foreign:0}; (m&&m.trips||[]).forEach(t=>{ if(c[t.type]!=null) c[t.type]++; }); return c; }
+function tripSummary(m){ const c=tripCounts(m); return `<div class="trip-sum">${Object.keys(TRIP).map(k=>`<div><b>${bn(c[k])}</b><span>${TRIP[k]}</span></div>`).join("")}</div>`; }
+
+/* ---------- views ---------- */
+const VIEWS = {};
+VIEWS.welcome = () => {
+  return `<section class="hero"><button class="icon-btn hero-theme" data-act="theme-toggle" aria-label="${isDark()?"হালকা মোড":"গাঢ় মোড"}">${ic(isDark()?"sun":"moon")}</button>
+    <h1>মেরিনার<br>তাবলীগী ব্রাদার্স</h1>
+    <p class="en">Mariner Tablighi Brothers</p>
+    <p class="tag-line">জাহাজে হোক বা ডাঙায়, দ্বীনের পথে ভাইয়েরা একসাথে।</p>
+  </section>
+  <div class="card stack" style="margin:18px 0">
+    <div class="row">${ic("bell","width=22 height=22 style='color:var(--teal);flex:none'")}<span>জরুরি নোটিশ সবার আগে পান</span></div>
+    <div class="row">${ic("cal","width=22 height=22 style='color:var(--teal);flex:none'")}<span>জোড়, ইজতেমা ও মাশওয়ারার খবর জানুন, যোগ দিন</span></div>
+    <div class="row">${ic("route","width=22 height=22 style='color:var(--teal);flex:none'")}<span>নিজের তাবলীগ সফরের হিসাব রাখুন</span></div>
+    <div class="row">${ic("user","width=22 height=22 style='color:var(--teal);flex:none'")}<span>নিজের প্রোফাইল তৈরি ও হালনাগাদ করুন</span></div>
+  </div>
+  <div class="stack">
+    <a class="btn btn-primary btn-block" href="#join">নিবন্ধন করুন</a>
+    <a class="btn btn-ghost btn-block" href="#login">আগে নিবন্ধন করেছি, লগইন করুন</a>
+    <p style="text-align:center;margin:6px 0 0"><a class="small" href="#adminlogin">${ic("shield","width=16 height=16 style='vertical-align:-3px'")} অ্যাডমিন লগইন</a></p>
+  </div>
+  <p class="small muted" style="margin-top:18px">নিবন্ধনের পর অ্যাডমিন আপনার CDC বা Cadet নম্বর যাচাই করবেন।</p>
+  <p class="hint" style="margin-top:14px">ছবি: Bent Van Aeken, Unsplash</p>`;
+};
+
+VIEWS.home = () => {
+  const m=me(); const notices=sortedNotices().slice(0,3); const evs=upcomingEvents().slice(0,2);
+  let top;
+  if(m){
+    top=`<div class="card"><div class="greet">${avatar(m)}<div class="grow"><h2>আসসালামু আলাইকুম, ${esc(m.name)}</h2>
+      <div class="row wrap" style="gap:6px;margin-top:4px">${statusTag(m)}${m.rank?`<span class="tag">${esc(m.rank)}</span>`:""}</div></div></div>
+      ${m.approved?"":`<div class="pend"><span class="done">✓ নিবন্ধন</span><span class="cur">অ্যাডমিন যাচাই</span><span>যাচাইকৃত সদস্য</span></div><p class="small muted" style="margin:8px 0 0">এর মধ্যেও নোটিশ, ইভেন্ট আর নিজের প্রোফাইল ও সফর ব্যবহার করতে পারবেন।</p>`}
+      ${completeness(m)<70?`<button class="list-item" data-act="edit-profile" data-to="2" style="margin-top:12px"><div class="row small" style="margin-bottom:6px"><b class="grow">প্রোফাইল ${bn(completeness(m))}% সম্পূর্ণ</b><span style="color:var(--teal);font-weight:700">পূরণ করুন</span></div><div class="progress"><i style="width:${completeness(m)}%"></i></div></button>`:""}</div>`;
+  } else if(isAdmin()){
+    const a=myAdmin()||{}; const pend=list("members").filter(x=>!x.approved).length;
+    top=`<div class="card"><div class="greet"><div class="av">${ic("shield","width=24 height=24")}</div><div class="grow"><h2>আসসালামু আলাইকুম, ${esc(a.name||a.id||"")}</h2><span class="tag teal">${a.role==="super"?"প্রধান অ্যাডমিন":"অ্যাডমিন"}</span></div></div>
+      <a class="list-item" href="#admin" style="margin-top:12px;${pend?"background:var(--flag-soft);border:0":""}"><h3>${pend?bn(pend)+" জন অনুমোদনের অপেক্ষায়":"অ্যাডমিন প্যানেল"}</h3><p>${pend?"যাচাই করে অনুমোদন দিন":"নোটিশ, ইভেন্ট, সদস্য ও অ্যাকাউন্ট পরিচালনা"}</p></a></div>`;
+  } else {
+    top=`<div class="card"><h2 style="margin:0 0 4px;font-size:19px">আপনার প্রোফাইল তৈরি করুন</h2><p class="muted small" style="margin:0 0 12px">প্রোফাইল থাকলে ভাইয়েরা আপনাকে খুঁজে পাবেন, আর আপনি সফরের হিসাব রাখতে পারবেন।</p><a class="btn btn-primary" href="#join">নিবন্ধন করুন</a></div>`;
+  }
+  top=top.replace('<div class="card">','<div class="card"><div class="cover" aria-hidden="true"></div>');
+  return `${top}
+  <h2 class="sec">কী করতে চান?</h2>
+  <div class="qa-grid">${isAdmin()?`
+    <a href="#search">${ic("search")}ভাই খুঁজুন</a>
+    <a href="#map">${ic("map")}মানচিত্র</a>
+    <a href="#search" class="blood" data-act="blood">${ic("drop")}রক্ত প্রয়োজন</a>
+    <a href="#admin">${ic("shield")}অ্যাডমিন</a>
+    <a href="#notices">${ic("bell")}নোটিশ</a>
+    <a href="#events">${ic("cal")}ইভেন্ট</a>
+    <a href="#deen">${ic("book")}দ্বীন ও ক্যারিয়ার</a>
+    <a href="#prefs">${ic("gear")}সেটিংস</a>`:`
+    <a href="#notices">${ic("bell")}নোটিশ</a>
+    <a href="#events">${ic("cal")}ইভেন্ট</a>
+    <a href="#profile">${ic("user")}প্রোফাইল</a>
+    <a href="#journey">${ic("route")}আমার সফর</a>`}
+  </div>
+  <h2 class="sec">সর্বশেষ নোটিশ <a class="more" href="#notices">সব দেখুন</a></h2>
+  <div class="stack">${notices.length?notices.map(noticeItem).join(""):`<div class="card empty">এখনো কোনো নোটিশ নেই।</div>`}</div>
+  <h2 class="sec">আসন্ন ইভেন্ট <a class="more" href="#events">সব দেখুন</a></h2>
+  <div class="stack">${evs.length?evs.map(eventItem).join(""):`<div class="card empty">আসন্ন কোনো ইভেন্ট নেই।</div>`}</div>
+  ${m?`<h2 class="sec">আমার সফর <a class="more" href="#journey">বিস্তারিত</a></h2><div class="card">${tripSummary(m)}<button class="btn btn-ghost btn-block btn-sm" style="margin-top:10px" data-act="add-trip">${ic("plus","width=18 height=18")}সফর যোগ করুন</button></div>`:""}`;
+};
+
+/* search */
+const FILTERS = [["rank","র‍্যাংক",RANKS],["district","জেলা",DISTRICTS],["batch","ব্যাচ নং","BATCH"],["dept","বিভাগ",DEPT],["blood","রক্তের গ্রুপ",BLOOD],["status","অবস্থান",STATUS]];
+function searchResults(){
+  const q=S.ui.q.trim().toLowerCase(); const f=S.ui.filters;
+  return approvedMembers().filter(m=>{
+    if(q && !((m.name||"").toLowerCase().includes(q) || (m.cdc||"").toLowerCase().includes(q) || (m.cadet||"").toLowerCase().includes(q))) return false;
+    if(f.rank && m.rank!==f.rank) return false;
+    if(f.district && ![m.location,m.presentDistrict,m.permDistrict].includes(f.district)) return false;
+    if(f.batch && String(m.batch||"").trim()!==String(f.batch).trim()) return false;
+    if(f.dept && m.dept!==f.dept) return false;
+    if(f.blood && m.blood!==f.blood) return false;
+    if(f.status && m.status!==f.status) return false;
+    return true;
+  }).sort((a,b)=>(a.name||"").localeCompare(b.name||"","bn"));
+}
+VIEWS.search = () => {
+  if(!canBrowse()) return lockView("ভাইদের তথ্য");
+  const f=S.ui.filters; const active=Object.entries(f).filter(([k,v])=>v);
+  const res=searchResults();
+  const label=(k,v)=>{ if(k==="dept") return DEPT[v]; if(k==="status") return STATUS[v]; if(k==="batch") return "ব্যাচ "+bn(v); return v; };
+  return `<label class="f" style="margin-bottom:10px"><span class="hidden">নাম বা CDC নম্বর</span><input id="q" class="in" type="search" placeholder="নাম, CDC বা Cadet নম্বর লিখুন" value="${esc(S.ui.q)}" autocomplete="off"></label>
+  <div class="chips" style="margin-bottom:6px">
+    <button class="chip" data-act="filters">⚙︎ ফিল্টার${active.length?" ("+bn(active.length)+")":""}</button>
+    <button class="chip" data-act="blood">🩸 রক্ত প্রয়োজন</button>
+    ${active.map(([k,v])=>`<button class="chip" aria-pressed="true" data-clear="${k}" aria-label="ফিল্টার সরান">${esc(label(k,v))} ✕</button>`).join("")}
+  </div>
+  <p class="small muted" style="margin:8px 0" id="rcount">${bn(res.length)} জন ভাই পাওয়া গেছে</p>
+  <div class="stack" id="results">${resultsHtml(res)}</div>`;
+};
+function resultsHtml(res){ return res.length?res.map(memberCard).join(""):`<div class="card empty"><strong>কাউকে পাওয়া যায়নি</strong>${approvedMembers().length?"ফিল্টার কমিয়ে বা অন্য নাম দিয়ে খুঁজে দেখুন।":"এখনো কোনো যাচাইকৃত ভাই নেই।"}</div>`; }
+function openFilters(bloodMode){
+  const f=S.ui.filters;
+  const keys = bloodMode ? ["blood","district"] : FILTERS.map(x=>x[0]);
+  const html = FILTERS.filter(x=>keys.includes(x[0])).map(([k,l,opts])=>{
+    if(!opts) return `<label class="f"><span>${l}</span><input class="in" data-filter="${k}" value="${esc(f[k]||"")}" inputmode="numeric" placeholder="যেমন ৪৫"></label>`;
+    const pairs = opts==="BATCH" ? Array.from({length:70},(_,i)=>[String(i+1),bn(i+1)]) : Array.isArray(opts) ? opts.map(o=>[o,o]) : Object.entries(opts);
+    return `<label class="f"><span>${l}</span><select class="in" data-filter="${k}"><option value="">সব</option>${pairs.map(([v,t])=>`<option value="${esc(v)}" ${f[k]===v?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  }).join("");
+  sheet(bloodMode?"রক্ত প্রয়োজন":"ফিল্টার", `${bloodMode?`<p class="small muted" style="margin-top:0">রক্তের গ্রুপ ও জেলা বেছে নিন। মিলে যাওয়া ভাইদের তালিকা দেখাবে।</p>`:""}${html}
+    <div class="row"><button class="btn btn-ghost grow" data-act="clear-filters">সব মুছুন</button><button class="btn btn-primary grow" data-act="apply-filters">ফলাফল দেখুন</button></div>`,{focus:false});
+}
+
+/* member detail */
+function canSee(m,group){ return !!m; }
+const HIDDEN = `<span class="muted">গোপন রাখা হয়েছে</span>`;
+function kv(rows){ return `<dl class="kv">${rows.filter(r=>r[1]!==undefined && r[1]!==null && r[1]!=="").map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`; }
+function personalTab(m){
+  const co=(m.companies||[]).filter(c=>c.company);
+  return kv([["প্রতিষ্ঠান",esc(m.institute)],["ব্যাচ নং",esc(bn(m.batch))],["বিভাগ",esc(DEPT[m.dept]||"")],["র‍্যাংক",esc(m.rank)],["CDC No",esc(m.cdc)],["Cadet No",esc(m.cadet)],["রক্তের গ্রুপ",esc(m.blood)],["জন্ম তারিখ",m.dob?(canSee(m,"dob")?fmtDate(m.dob):HIDDEN):""]])
+   + (co.length?`<h3 style="font-size:15px;margin:16px 0 6px">সর্বশেষ কোম্পানি</h3>`+co.map(c=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)"><b>${esc(c.company)}</b> · ${esc(c.rank||"")} · ${esc(bn(c.year||""))}</div>`).join(""):"");
+}
+function contactTab(m){
+  const okC=canSee(m,"contact"), okA=canSee(m,"address");
+  const loc=memberLoc(m);
+  const buttons = okC ? `<div class="row wrap" style="margin-bottom:14px">
+    ${m.mobile?`<a class="btn btn-ghost btn-sm" href="tel:${esc(digits(m.mobile))}" target="_blank" rel="noopener">${ic("phone","width=18 height=18")}কল</a>`:""}
+    ${(m.whatsapp||m.mobile)?`<a class="btn btn-ghost btn-sm" href="https://wa.me/${esc(digits(m.whatsapp||m.mobile).replace(/^\+/,""))}" target="_blank" rel="noopener">${ic("chat","width=18 height=18")}WhatsApp</a>`:""}
+    ${m.email?`<a class="btn btn-ghost btn-sm" href="mailto:${esc(encodeURIComponent(m.email).replace(/%40/g,"@"))}" target="_blank" rel="noopener">${ic("mail","width=18 height=18")}ইমেইল</a>`:""}
+  </div>` : "";
+  return buttons + kv([
+    ["মোবাইল", okC?esc(m.mobile):HIDDEN],["WhatsApp", okC?esc(m.whatsapp||""):HIDDEN],["বিকল্প যোগাযোগ", m.altContact?(okC?esc(m.altContact):HIDDEN):""],["ইমেইল", m.email?(okC?esc(m.email):HIDDEN):""],
+    ["পছন্দের মাধ্যম",esc(PREF_CONTACT[m.prefContact]||"")],
+    ["বর্তমান অবস্থান", loc==="sea"?("জাহাজে"+(m.ship?" ("+esc(m.ship)+")":"")):esc(loc)],
+    ["বর্তমান ঠিকানা", okA?esc([m.presentAddr,m.presentDistrict].filter(Boolean).join(", ")):HIDDEN],
+    ["স্থায়ী ঠিকানা", okA?esc([m.permAddr,m.permDistrict].filter(Boolean).join(", ")):HIDDEN],
+    ["নিকটবর্তী মসজিদ/মারকাজ", esc(m.markaz||"")]
+  ]);
+}
+function journeyTab(m){
+  if(!canSee(m,"journey")) return `<p class="muted">এই ভাই তাঁর সফরের তথ্য গোপন রেখেছেন।</p>`;
+  const ts=sortTrips(m.trips||[]);
+  const adm=isAdmin() && m.id!==S.meId;
+  return tripSummary(m) + (adm?`<button class="btn btn-primary btn-block btn-sm" style="margin-top:12px" data-add-trip-for="${esc(m.id)}">${ic("plus","width=18 height=18")}এই ভাইয়ের সফর যোগ করুন</button>`:"") + (ts.length?`<div class="tl" style="margin-top:16px">${ts.map(t=>tripItem(t,adm,m.id)).join("")}</div>`:`<p class="muted">এখনো কোনো সফর যোগ করা হয়নি।</p>`);
+}
+function sortTrips(ts){ return ts.slice().sort((a,b)=>(b.year-a.year)||((b.month||0)-(a.month||0))); }
+function tripItem(t,editable,mid){
+  return `<div class="tl-item ${t.type==="foreign"?"foreign":""}"><div class="card" style="padding:10px 12px"><div class="row"><div class="grow"><b>${esc(TRIP[t.type]||"")}</b>${TRIP_SUB[t.type]?` <span class="small muted">(${TRIP_SUB[t.type]})</span>`:""}<div class="small muted">${t.month?MONTHS[t.month-1]+" ":""}${bn(t.year||"")}${t.place?" · "+esc(t.place):""}${t.country?" · "+esc(t.country):""}</div>${t.note?`<div class="small" style="margin-top:4px">${esc(t.note)}</div>`:""}</div>
+   ${editable?`<button class="icon-btn" style="color:var(--ink-2)" data-edit-trip="${esc(t.id)}" ${mid?`data-mid="${esc(mid)}"`:""} aria-label="সম্পাদনা">${ic("edit")}</button>`:""}</div></div></div>`;
+}
+function profileBody(m, tabKey, own){
+  const tab=S.ui.profileTab;
+  return `<div class="row" style="gap:14px">${avatar(m,"lg")}<div class="grow"><h2 style="margin:0;font-size:21px;line-height:1.3">${esc(m.name)}</h2><p class="muted" style="margin:2px 0 6px">${esc(m.rank||"")}${m.batch?" · ব্যাচ "+esc(bn(m.batch)):""}</p><div class="row wrap" style="gap:6px">${statusTag(m)}${m.blood?`<span class="tag warn">${esc(m.blood)}</span>`:""}${m.approved?`<span class="tag land">✓ যাচাইকৃত</span>`:`<span class="tag flag">অপেক্ষমাণ</span>`}</div></div></div>
+  <div class="tabs" role="tablist">${[["p","ব্যক্তিগত"],["c","যোগাযোগ"],["j","তাবলীগ সফর"]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-ptab="${k}">${l}</button>`).join("")}</div>
+  <div role="tabpanel">${tab==="p"?personalTab(m):tab==="c"?contactTab(m):journeyTab(m)}</div>`;
+}
+const SHEETS = {};
+SHEETS.member = (id) => {
+  const raw=S.data.members[id]; if(!raw) return;
+  const m=Object.assign({},raw,{id}); S.ui.sheet={kind:"member",id};
+  sheet(m.name, profileBody(m) + (isAdmin()&&id!==S.meId?`<div class="row wrap" style="margin-top:18px"><button class="btn btn-ghost btn-sm" data-reset-pw="${esc(id)}">পাসওয়ার্ড রিসেট</button>${m.approved?`<button class="btn btn-danger btn-sm" data-unapprove="${esc(id)}">অনুমোদন বাতিল</button>`:`<button class="btn btn-primary btn-sm" data-approve="${esc(id)}">অনুমোদন দিন</button>`}</div>`:""),{focus:false});
+};
+
+/* map */
+function locCounts(){
+  const by={}, sea=[];
+  approvedMembers().forEach(m=>{ const l=memberLoc(m); if(l==="sea") sea.push(m); else if(l && DIV_OF[l]){ (by[l]=by[l]||[]).push(m); } });
+  return {by,sea};
+}
+VIEWS.map = () => {
+  const {by,sea}=locCounts();
+  const LOCKN=`<div class="card small muted">অ্যাডমিন অনুমোদনের পর ভাইদের নাম ও যোগাযোগ দেখতে পারবেন। এখন শুধু সংখ্যা দেখা যাচ্ছে।</div>`;
+  const M=BDMAP; const sel=S.ui.mapDiv; const dsel=S.ui.mapDist;
+  const maxD=Math.max(1,...Object.values(by).map(a=>a.length));
+  const lvl=n=>n===0?"z":n/maxD>.66?"l3":n/maxD>.33?"l2":"l1";
+  const divName=id=>(DIVISIONS.find(v=>v.id===id)||{}).name||"";
+  const paths=Object.entries(M.d).map(([d,p])=>{ const n=(by[d]||[]).length; return `<path d="${p}" class="dp ${lvl(n)} ${dsel===d?"on":""}" data-dist="${esc(d)}" role="button" tabindex="0" aria-label="${esc(d)}, ${bn(n)} জন"><title>${esc(d)}: ${bn(n)} জন</title></path>`; }).join("");
+  const outlines=Object.entries(M.v).map(([k,p])=>`<path d="${p}" class="dv ${sel===k?"on":""}"/>`).join("");
+  const bubbles=Object.entries(by).filter(([d,a])=>a.length && M.c[d]).map(([d,a])=>{ const [x,y]=M.c[d]; const r=16+Math.min(10,a.length*1.5); return `<g class="bub" data-dist="${esc(d)}" aria-hidden="true"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+7}">${bn(a.length)}</text></g>`; }).join("");
+  const labels=S.ui.mapLabels===false?"":Object.entries(M.lab).map(([k,[x,y]])=>`<text class="dl" x="${x}" y="${y-26}">${esc(divName(k))}</text>`).join("");
+  const seaG=`<g class="sea-btn ${sel==="sea"?"on":""}" data-div="sea" role="button" tabindex="0" aria-label="সমুদ্রে ${bn(sea.length)} জন"><rect x="110" y="700" width="300" height="90" rx="18"/><text x="260" y="738" class="s1">⚓ সমুদ্রে আছেন</text><text x="260" y="771" class="s2">${bn(sea.length)} জন ভাই</text></g>`;
+  let detail="";
+  if(sel==="sea"){
+    detail=`<h2 class="sec">সমুদ্রে আছেন (${bn(sea.length)} জন)</h2><div class="stack">${sea.length?(canBrowse()?sea.map(memberCard).join(""):LOCKN):`<div class="card empty">এখন কেউ জাহাজে আছেন বলে জানানো হয়নি।</div>`}</div>`;
+  } else if(sel){
+    const dv=DIVISIONS.find(v=>v.id===sel); const ds=dv.d.slice().sort((a,b)=>(by[b]||[]).length-(by[a]||[]).length);
+    const people = dsel ? (by[dsel]||[]) : dv.d.flatMap(d=>by[d]||[]);
+    const mosques = [...new Set(people.map(m=>(m.markaz||"").trim()).filter(Boolean))];
+    detail=`<h2 class="sec">${dsel?esc(dsel)+" জেলা":esc(dv.name)+" বিভাগ"} <span class="small muted" style="font-weight:400">${dsel?esc(dv.name)+" বিভাগ · ":""}${bn(people.length)} জন</span></h2>
+      <div class="dist-list">${ds.map(d=>{const n=(by[d]||[]).length; return `<button data-dist="${esc(d)}" aria-pressed="${dsel===d}" class="${n?"":"zero"}"><span>${esc(d)}</span><b>${bn(n)}</b></button>`;}).join("")}</div>
+      <div class="seg" style="margin:16px 0 12px" role="group" aria-label="স্তর"><button data-layer="m" aria-pressed="${S.ui.mapLayer!=="q"}">ভাইয়েরা</button><button data-layer="q" aria-pressed="${S.ui.mapLayer==="q"}">নিকটবর্তী মসজিদ/মারকাজ</button></div>
+      ${S.ui.mapLayer==="q"
+        ? (mosques.length?`<div class="stack">${mosques.map(q=>`<div class="card row">${ic("pin","width=20 height=20 style='color:var(--teal)'")}<span>${esc(q)}</span></div>`).join("")}</div>`:`<div class="card empty">এই এলাকার ভাইয়েরা এখনো কোনো মসজিদ/মারকাজ যোগ করেননি।</div>`)
+        : (people.length?`<div class="stack">${canBrowse()?people.map(memberCard).join(""):LOCKN}</div>`:`<div class="card empty">এখানে এখনো কোনো ভাই নেই।</div>`)}`;
+  } else {
+    const divCount=id=>DIVISIONS.find(v=>v.id===id).d.reduce((s,d)=>s+(by[d]||[]).length,0);
+    detail=`<h2 class="sec">বিভাগ অনুযায়ী</h2><div class="dist-list">${DIVISIONS.slice().sort((a,b)=>divCount(b.id)-divCount(a.id)).map(v=>{const n=divCount(v.id); return `<button data-div="${v.id}" class="${n?"":"zero"}"><span>${esc(v.name)}</span><b>${bn(n)}</b></button>`;}).join("")}</div>`;
+  }
+  return `<p class="muted small" style="margin-top:0">যেকোনো জেলায় চাপ দিন। রং যত গাঢ়, সেখানে ভাই তত বেশি; বৃত্তের সংখ্যা হলো ভাইয়ের সংখ্যা।</p>
+  <div class="map-wrap"><svg class="bdsvg" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="বাংলাদেশের মানচিত্র"><rect class="bay" width="${M.w}" height="${M.h}"/>${paths}${outlines}${labels}${bubbles}${seaG}</svg>
+  ${sel||dsel?`<button class="btn btn-ghost btn-sm map-reset" data-act="map-reset">${ic("close","width=16 height=16")}বাছাই সরান</button>`:""}</div>
+  <div class="legend"><span><i style="background:var(--map-land)"></i>কেউ নেই</span><span><i style="background:var(--land-soft)"></i>কম</span><span><i style="background:color-mix(in srgb,var(--land) 50%,var(--map-land))"></i>মাঝারি</span><span><i style="background:var(--land)"></i>বেশি</span></div>
+  ${detail}
+  <p class="hint" style="margin-top:18px">সীমানার তথ্য: geoBoundaries (BBS, OCHA), CC BY 3.0 IGO</p>`;
+};
+
+/* notices */
+VIEWS.notices = () => {
+  const ns=sortedNotices();
+  return `${isAdmin()?`<button class="btn btn-primary btn-block" data-act="new-notice" style="margin-bottom:14px">${ic("plus","width=20 height=20")}নতুন নোটিশ</button>`:""}
+  <div class="stack">${ns.length?ns.map(noticeItem).join(""):`<div class="card empty"><strong>এখনো কোনো নোটিশ নেই</strong>${isAdmin()?"উপরের বোতাম দিয়ে প্রথম নোটিশ দিন।":"অ্যাডমিন নোটিশ দিলে এখানে দেখাবে।"}</div>`}</div>`;
+};
+SHEETS.notice = (id) => {
+  const n=S.data.notices[id]; if(!n) return; S.ui.sheet={kind:"notice",id};
+  const c=NOTICE_CAT[n.category]||NOTICE_CAT.general;
+  sheet(n.title, `<div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="tag ${c[1]}">${c[0]}</span>${n.pinned?`<span class="tag flag">📌 পিন করা</span>`:""}<span class="small muted">${ago(n.at)}</span></div>
+   <div style="white-space:pre-wrap">${esc(n.body)}</div>
+   ${safeUrl(n.link)?`<p><a href="${esc(safeUrl(n.link))}" target="_blank" rel="noopener">সংযুক্ত লিংক খুলুন</a></p>`:""}
+   ${isAdmin()?`<div class="row wrap" style="margin-top:18px"><button class="btn btn-ghost btn-sm" data-edit-notice="${esc(id)}">সম্পাদনা</button><button class="btn btn-ghost btn-sm" data-pin="${esc(id)}">${n.pinned?"পিন সরান":"পিন করুন"}</button><button class="btn btn-danger btn-sm" data-del="notices:${esc(id)}">মুছে ফেলুন</button></div>`:""}`,{focus:false});
+};
+function noticeForm(id){
+  const n=id?S.data.notices[id]:{category:"general"};
+  sheet(id?"নোটিশ সম্পাদনা":"নতুন নোটিশ", `<form data-form="notice" data-id="${esc(id||"")}">
+   <label class="f"><span>শিরোনাম <em>*</em></span><input class="in" name="title" required maxlength="120" value="${esc(n.title||"")}"></label>
+   <label class="f"><span>বিস্তারিত <em>*</em></span><textarea class="in" name="body" required maxlength="4000">${esc(n.body||"")}</textarea></label>
+   <label class="f"><span>ধরন</span><select class="in" name="category">${Object.entries(NOTICE_CAT).map(([k,v])=>`<option value="${k}" ${n.category===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+   <label class="f"><span>সংযুক্ত লিংক <i>(ঐচ্ছিক, https:// দিয়ে শুরু)</i></span><input class="in" name="link" type="url" value="${esc(n.link||"")}"></label>
+   <label class="check"><input type="checkbox" name="pinned" ${n.pinned?"checked":""}> উপরে পিন করে রাখুন</label>
+   <button class="btn btn-primary btn-block" type="submit">${id?"পরিবর্তন সংরক্ষণ করুন":"নোটিশ প্রকাশ করুন"}</button></form>`);
+}
+
+/* events */
+VIEWS.events = () => {
+  const t=todayStr(); const all=list("events");
+  const up=all.filter(e=>(e.end||e.start)>=t).sort((a,b)=>a.start.localeCompare(b.start));
+  const past=all.filter(e=>(e.end||e.start)<t).sort((a,b)=>b.start.localeCompare(a.start));
+  const tab=S.ui.eventsTab; const items=tab==="up"?up:past;
+  return `${isAdmin()?`<button class="btn btn-primary btn-block" data-act="new-event" style="margin-bottom:6px">${ic("plus","width=20 height=20")}নতুন ইভেন্ট</button>`:""}
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==="up"}" data-etab="up">আসন্ন (${bn(up.length)})</button><button role="tab" aria-selected="${tab==="past"}" data-etab="past">পূর্ববর্তী (${bn(past.length)})</button></div>
+  <div class="stack">${items.length?items.map(eventItem).join(""):`<div class="card empty">${tab==="up"?"আসন্ন কোনো ইভেন্ট নেই।":"পূর্ববর্তী কোনো ইভেন্ট নেই।"}</div>`}</div>`;
+};
+const rsvpId = (eid,uid) => (eid+"__"+uid).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_");
+SHEETS.event = (id) => {
+  const e=S.data.events[id]; if(!e) return; S.ui.sheet={kind:"event",id};
+  const going=list("rsvp").filter(r=>r.event===id); const mine=S.meId && going.some(r=>r.member===S.meId);
+  const link=safeUrl(e.mapLink); const isPast=(e.end||e.start)<todayStr();
+  sheet(e.name, `${kv([["ধরন",esc(EVENT_TYPE[e.type]||"")],["তারিখ",fmtDate(e.start)+(e.end&&e.end!==e.start?" থেকে "+fmtDate(e.end):"")],["স্থান",esc(e.place||"")],["যাচ্ছেন",bn(going.length)+" জন ভাই"]])}
+   ${e.details?`<div style="white-space:pre-wrap;margin-top:14px">${esc(e.details)}</div>`:""}
+   ${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${ic("pin","width=16 height=16")} ম্যাপে দেখুন</a></p>`:""}
+   ${!isPast&&me()?`<button class="btn ${mine?"btn-ghost":"btn-primary"} btn-block" style="margin-top:14px" data-rsvp="${esc(id)}">${mine?"✓ আমি যাচ্ছি (বাতিল করুন)":"আমি যাচ্ছি"}</button>`:""}
+   ${isAdmin()?`<div class="row wrap" style="margin-top:14px"><button class="btn btn-ghost btn-sm" data-edit-event="${esc(id)}">সম্পাদনা</button><button class="btn btn-danger btn-sm" data-del="events:${esc(id)}">মুছে ফেলুন</button></div>`:""}`,{focus:false});
+};
+function eventForm(id){
+  const e=id?S.data.events[id]:{type:"jor",start:todayStr()};
+  sheet(id?"ইভেন্ট সম্পাদনা":"নতুন ইভেন্ট", `<form data-form="event" data-id="${esc(id||"")}">
+   <label class="f"><span>ইভেন্টের নাম <em>*</em></span><input class="in" name="name" required maxlength="120" value="${esc(e.name||"")}" placeholder="যেমন: চট্টগ্রাম মেরিনার জোড়"></label>
+   <label class="f"><span>ধরন</span><select class="in" name="type">${Object.entries(EVENT_TYPE).map(([k,v])=>`<option value="${k}" ${e.type===k?"selected":""}>${v}</option>`).join("")}</select></label>
+   <div class="grid2"><label class="f"><span>শুরু <em>*</em></span><input class="in" type="date" name="start" required value="${esc(e.start||"")}"></label><label class="f"><span>শেষ</span><input class="in" type="date" name="end" value="${esc(e.end||"")}"></label></div>
+   <label class="f"><span>স্থান <em>*</em></span><input class="in" name="place" required maxlength="160" value="${esc(e.place||"")}"></label>
+   <label class="f"><span>ম্যাপ লিংক <i>(ঐচ্ছিক, https://)</i></span><input class="in" type="url" name="mapLink" value="${esc(e.mapLink||"")}"></label>
+   <label class="f"><span>বিস্তারিত</span><textarea class="in" name="details" maxlength="4000">${esc(e.details||"")}</textarea></label>
+   <button class="btn btn-primary btn-block" type="submit">${id?"পরিবর্তন সংরক্ষণ করুন":"ইভেন্ট প্রকাশ করুন"}</button></form>`);
+}
+
+/* journey */
+VIEWS.journey = () => {
+  const m=me();
+  if(!m) return `<div class="card lock">${ic("route")}<h2 style="font-size:18px;margin:8px 0 4px">আগে প্রোফাইল তৈরি করুন</h2><p class="muted">প্রোফাইল তৈরির পর এখানে আপনার সব সফরের হিসাব রাখতে পারবেন।</p><a class="btn btn-primary" href="#join">নিবন্ধন করুন</a></div>`;
+  const ts=sortTrips(m.trips||[]); const pub=((m.privacy||{}).journey||"members")!=="me";
+  return `<div class="card">${tripSummary(m)}<p class="small muted" style="margin:10px 0 0;text-align:center">মোট ${bn(ts.length)}টি সফর</p></div>
+  <button class="btn btn-primary btn-block" style="margin:14px 0" data-act="add-trip">${ic("plus","width=20 height=20")}সফর যোগ করুন</button>
+  <h2 class="sec">সফরের টাইমলাইন</h2>
+  ${ts.length?`<div class="tl">${ts.map(t=>tripItem(t,true)).join("")}</div>`:`<div class="card empty"><strong>এখনো কোনো সফর নেই</strong>প্রথম সফরটি যোগ করুন, যেমন ৩ দিন, জানুয়ারি ২০২০।</div>`}`;
+};
+function tripForm(tid,mid){
+  const m = mid ? (S.data.members[mid] ? Object.assign({},S.data.members[mid],{id:mid}) : null) : me();
+  if(!m){ if(!mid) go("join"); return; }
+  const t=tid?(m.trips||[]).find(x=>x.id===tid):{type:"d3",month:new Date().getMonth()+1,year:new Date().getFullYear()};
+  if(!t) return;
+  const years=[]; for(let y=new Date().getFullYear(); y>=1970; y--) years.push(y);
+  sheet((tid?"সফর সম্পাদনা":"সফর যোগ করুন")+(mid?" · "+m.name:""), `<form data-form="trip" data-id="${esc(tid||"")}" data-mid="${esc(mid||"")}">
+   <label class="f"><span>সফরের ধরন <em>*</em></span><select class="in" name="type" id="trip-type">${Object.entries(TRIP).map(([k,v])=>`<option value="${k}" ${t.type===k?"selected":""}>${v}${TRIP_SUB[k]?" ("+TRIP_SUB[k]+")":""}</option>`).join("")}</select></label>
+   <div class="grid2"><label class="f"><span>মাস <em>*</em></span><select class="in" name="month">${MONTHS.map((mn,i)=>`<option value="${i+1}" ${Number(t.month)===i+1?"selected":""}>${mn}</option>`).join("")}</select></label>
+   <label class="f"><span>সাল <em>*</em></span><select class="in" name="year">${years.map(y=>`<option value="${y}" ${Number(t.year)===y?"selected":""}>${bn(y)}</option>`).join("")}</select></label></div>
+   <label class="f"><span>স্থান / মারকাজ</span><input class="in" name="place" maxlength="120" value="${esc(t.place||"")}" placeholder="যেমন: কাকরাইল মারকাজ"></label>
+   <label class="f ${t.type==="foreign"?"":"hidden"}" id="trip-country"><span>দেশ</span><input class="in" name="country" maxlength="80" value="${esc(t.country||"")}"></label>
+   <label class="f"><span>নোট <i>(ঐচ্ছিক)</i></span><textarea class="in" name="note" maxlength="500" style="min-height:70px">${esc(t.note||"")}</textarea></label>
+   <button class="btn btn-primary btn-block" type="submit">${tid?"পরিবর্তন সংরক্ষণ করুন":"সফর যোগ করুন"}</button>
+   ${tid?`<button class="btn btn-danger btn-block" type="button" style="margin-top:8px" data-del-trip="${esc(tid)}" data-mid="${esc(mid||"")}">এই সফর মুছে ফেলুন</button>`:""}</form>`);
+}
+
+/* deen & career */
+const DEEN = {qa:["প্রশ্নোত্তর","দ্বীন ও সমুদ্র-জীবন নিয়ে প্রশ্ন করুন, উত্তর দিন","chat"],pro:["পেশাগত বই","CoC পরীক্ষা ও কাজের বই, গাইড","book"],islamic:["ইসলামিক বই ও ভিডিও","বই, বয়ান ও আলোচনার লিংক","book"],exp:["ভাইদের অভিজ্ঞতা","জাহাজে দ্বীন মেনে চলার গল্প","user"]};
+VIEWS.deen = () => {
+  const t=S.ui.deen;
+  if(!t) return `<div class="stack">${Object.entries(DEEN).map(([k,[l,d,i]])=>`<button class="list-item row" data-deen="${k}"><div class="av" style="border-radius:12px">${ic(i,"width=24 height=24")}</div><div class="grow"><h3>${l}</h3><p>${d}</p></div></button>`).join("")}</div>`;
+  const head=`<button class="btn btn-ghost btn-sm" data-deen="" style="margin-bottom:12px">${ic("back","width=18 height=18")}দ্বীন ও ক্যারিয়ার</button><h2 style="margin:0 0 12px;font-size:20px">${DEEN[t][0]}</h2>`;
+  if(t==="qa") return head+qaView();
+  if(t==="exp") return head+expView();
+  return head+libView(t);
+};
+function memberName(id){ if(typeof id==="string" && id.startsWith("a:")){ const a=S.data.admins[id.slice(2)]; return (a&&a.name||"অ্যাডমিন")+" · অ্যাডমিন"; } const m=S.data.members[id]; return m?m.name:"একজন ভাই"; }
+function qaView(){
+  const qs=list("qa").sort((a,b)=>(b.at||0)-(a.at||0));
+  const ask = me() ? `<form class="card" data-form="question" style="margin-bottom:14px"><label class="f"><span>আপনার প্রশ্ন</span><textarea class="in" name="text" required maxlength="1000" placeholder="যেমন: জাহাজে জামাতে নামাজের ব্যবস্থা কীভাবে করা যায়?"></textarea></label>
+    <div class="row"><select class="in grow" name="topic" aria-label="বিষয়"><option value="deen">দ্বীন</option><option value="career">ক্যারিয়ার</option></select><button class="btn btn-primary" type="submit">প্রশ্ন করুন</button></div></form>` : `<div class="card small muted" style="margin-bottom:14px">প্রশ্ন করতে বা উত্তর দিতে <a href="#join">নিবন্ধন করুন</a>।</div>`;
+  return ask + `<div class="stack">${qs.length?qs.map(q=>{
+    const ans=(q.answers||[]).slice().sort((a,b)=>(b.best?1:0)-(a.best?1:0)||(a.at-b.at));
+    return `<div class="card"><div class="row" style="margin-bottom:4px"><span class="tag ${q.topic==="career"?"teal":"land"}">${q.topic==="career"?"ক্যারিয়ার":"দ্বীন"}</span><span class="small muted">${esc(memberName(q.by))} · ${ago(q.at)}</span></div>
+      <p style="margin:4px 0;font-weight:600;white-space:pre-wrap">${esc(q.text)}</p>
+      ${ans.map((a,i)=>`<div class="answer ${a.best?"best":""}">${a.best?`<span class="tag land" style="margin-bottom:4px">✓ সেরা উত্তর</span><br>`:""}<span style="white-space:pre-wrap">${esc(a.text)}</span><div class="small muted">${esc(memberName(a.by))}${isAdmin()&&!a.best?` · <button class="btn-sm" style="background:none;border:0;color:var(--teal);cursor:pointer;padding:0" data-best="${esc(q.id)}:${a.at}">সেরা উত্তর হিসেবে চিহ্নিত করুন</button>`:""}</div></div>`).join("")}
+      ${(me()||isAdmin())?`<form data-form="answer" data-id="${esc(q.id)}" class="row" style="margin-top:10px"><input class="in grow" name="text" required maxlength="1500" placeholder="উত্তর লিখুন" aria-label="উত্তর"><button class="btn btn-ghost btn-sm" type="submit">পাঠান</button></form>`:""}
+      ${isAdmin()||q.by===S.meId?`<button class="btn-sm" style="background:none;border:0;color:var(--warn);cursor:pointer;margin-top:6px;padding:0" data-del="qa:${esc(q.id)}">প্রশ্নটি মুছুন</button>`:""}</div>`;
+  }).join(""):`<div class="card empty"><strong>এখনো কোনো প্রশ্ন নেই</strong>প্রথম প্রশ্নটি আপনিই করুন।</div>`}</div>`;
+}
+function libView(kind){
+  const items=list("library").filter(x=>x.kind===kind).sort((a,b)=>(b.at||0)-(a.at||0));
+  return `${isAdmin()?`<button class="btn btn-primary btn-block" style="margin-bottom:14px" data-new-lib="${kind}">${ic("plus","width=20 height=20")}${kind==="pro"?"বই যোগ করুন":"বই বা ভিডিও যোগ করুন"}</button>`:""}
+  <div class="stack">${items.length?items.map(b=>{ const u=safeUrl(b.link); return `<div class="card row" style="align-items:flex-start"><div class="av" style="border-radius:10px;font-size:20px">${b.video?"▶":"📘"}</div><div class="grow"><b>${esc(b.title)}</b>${b.author?`<div class="small muted">${esc(b.author)}</div>`:""}${b.note?`<div class="small" style="margin-top:4px">${esc(b.note)}</div>`:""}
+    <div class="row wrap" style="margin-top:6px;gap:8px">${u?`<a class="btn btn-ghost btn-sm" href="${esc(u)}" target="_blank" rel="noopener">${b.video?"ভিডিও দেখুন (বাইরে খুলবে)":"খুলুন / ডাউনলোড"}</a>`:`<span class="small muted">লিংক যোগ করা হয়নি</span>`}${isAdmin()?`<button class="btn btn-danger btn-sm" data-del="library:${esc(b.id)}">মুছুন</button>`:""}</div></div></div>`; }).join(""):`<div class="card empty">এখনো কিছু যোগ করা হয়নি।</div>`}</div>`;
+}
+function libForm(kind){
+  sheet(kind==="pro"?"পেশাগত বই যোগ করুন":"ইসলামিক বই বা ভিডিও", `<form data-form="library" data-kind="${kind}">
+   <label class="f"><span>শিরোনাম <em>*</em></span><input class="in" name="title" required maxlength="160"></label>
+   <label class="f"><span>লেখক / বক্তা</span><input class="in" name="author" maxlength="120"></label>
+   <label class="f"><span>লিংক <i>(https://, PDF বা ভিডিও)</i></span><input class="in" type="url" name="link"></label>
+   <label class="f"><span>ছোট বিবরণ</span><input class="in" name="note" maxlength="200"></label>
+   ${kind==="islamic"?`<label class="check"><input type="checkbox" name="video"> এটি একটি ভিডিও</label>`:""}
+   <button class="btn btn-primary btn-block" type="submit">যোগ করুন</button></form>`);
+}
+function expView(){
+  const all=list("experiences").sort((a,b)=>(b.at||0)-(a.at||0));
+  const shown=all.filter(x=>x.approved || isAdmin() || x.by===S.meId);
+  return `${me()?`<button class="btn btn-primary btn-block" style="margin-bottom:14px" data-act="new-exp">${ic("edit","width=20 height=20")}আপনার অভিজ্ঞতা লিখুন</button>`:""}
+  <div class="stack">${shown.length?shown.map(x=>`<article class="card"><div class="row wrap" style="gap:6px;margin-bottom:4px"><span class="small muted">${esc(memberName(x.by))} · ${ago(x.at)}</span>${x.approved?"":`<span class="tag flag">অনুমোদনের অপেক্ষায়</span>`}</div>
+    <h3 style="margin:2px 0 6px;font-size:17px">${esc(x.title)}</h3><div style="white-space:pre-wrap">${esc(x.body)}</div>
+    ${isAdmin()?`<div class="row wrap" style="margin-top:10px">${x.approved?"":`<button class="btn btn-primary btn-sm" data-approve-exp="${esc(x.id)}">প্রকাশ করুন</button>`}<button class="btn btn-danger btn-sm" data-del="experiences:${esc(x.id)}">মুছুন</button></div>`:""}</article>`).join(""):`<div class="card empty"><strong>এখনো কোনো অভিজ্ঞতা নেই</strong>জাহাজে দ্বীন মেনে চলার আপনার গল্প অন্য ভাইদের সাহস দেবে।</div>`}</div>`;
+}
+
+/* my profile */
+function completeness(m){ const f=["name","photo","institute","batch","dept","rank","cdc","blood","mobile","whatsapp","email","presentAddr","permAddr","markaz"]; const n=f.filter(k=>m[k]).length+((m.companies||[]).some(c=>c.company)?1:0); return Math.round(n/(f.length+1)*100); }
+VIEWS.profile = () => {
+  const m=me();
+  if(!m) return isAdmin() ? adminCard() : `<div class="card lock">${ic("user")}<h2 style="font-size:18px;margin:8px 0 4px">আপনার কোনো প্রোফাইল নেই</h2><a class="btn btn-primary" href="#join">নিবন্ধন করুন</a></div>`;
+  const pc=completeness(m);
+  return `<div class="card">${profileBody(m)}</div>
+  <div class="card" style="margin-top:12px"><div class="row" style="margin-bottom:6px"><b class="grow">এখন আমি আছি</b></div>
+    <div class="seg" role="group" aria-label="অবস্থান"><button data-status="onboard" aria-pressed="${m.status==="onboard"}">⚓ জাহাজে</button><button data-status="ashore" aria-pressed="${m.status!=="onboard"}">ডাঙায়</button></div></div>
+  <div class="card" style="margin-top:12px"><div class="row small" style="margin-bottom:6px"><span class="grow">প্রোফাইল সম্পূর্ণতা</span><b>${bn(pc)}%</b></div><div class="progress"><i style="width:${pc}%"></i></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn btn-primary grow" data-act="edit-profile" data-to="${S.ui.profileTab==="c"?3:2}">${ic("edit","width=20 height=20")}প্রোফাইল সম্পাদনা</button><a class="btn btn-ghost grow" href="#journey">আমার সফর</a></div>`;
+};
+/* join / edit profile */
+const BATCHES = Array.from({length:70},(_,i)=>String(i+1));
+const YEARS = (from=new Date().getFullYear(),to=1960)=>{ const a=[]; for(let y=from;y>=to;y--) a.push(String(y)); return a; };
+const RANK_GROUPS = [["ডেক / নটিক্যাল",["Master","Chief Officer","2nd Officer","3rd Officer","Deck Cadet"]],["ইঞ্জিন",["Chief Engineer","2nd Engineer","3rd Engineer","4th Engineer","Engine Cadet"]],["অন্যান্য",["ETO","Electro Cadet","Rating","অন্যান্য"]]];
+const STEP_TITLES = ["শুরু করুন","পেশা ও পরিচয়","যোগাযোগ ও ঠিকানা"];
+function freshDraft(){ return {method:"mobile",status:"ashore",companies:[{}],privacy:{contact:"members",address:"members",dob:"members",journey:"members"}}; }
+function saveDraft(){ if(S.ui.editing) return; try{ localStorage.setItem(DRAFT_KEY,JSON.stringify({draft:Object.assign({},S.ui.draft,{pw:undefined}),step:S.ui.step})); }catch(e){} }
+function editDraft(){ const d=clone(me()); delete d.pw; delete d.pwHash; delete d.pwSalt; return d; }
+function optList(opts){ if(Array.isArray(opts)) return opts.map(o=>Array.isArray(o)?o:[o,o]); return Object.entries(opts); }
+const errHtml = k => S.ui.errors[k]?`<div class="err">${esc(S.ui.errors[k])}</div>`:"";
+const labelHtml = (label,o) => `<span>${label}${o.req?" <em>*</em>":""}${o.hint?` <i>${o.hint}</i>`:""}</span>`;
+/* text field: only where typing is unavoidable */
+const fld = (k,label,o={}) => {
+  const v=S.ui.draft[k]==null?"":S.ui.draft[k];
+  const ctl = o.area ? `<textarea class="in" id="f-${k}" data-f="${k}" maxlength="300" style="min-height:64px" placeholder="${esc(o.ph||"")}">${esc(v)}</textarea>`
+    : `<input class="in" id="f-${k}" data-f="${k}" type="${o.type||"text"}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.im?`inputmode="${o.im}"`:""} maxlength="${o.max||120}" autocomplete="${o.ac||"off"}">`;
+  return `<label class="f">${labelHtml(label,o)}${ctl}${errHtml(k)}</label>`;
+};
+/* dropdown */
+const sel = (k,label,opts,o={}) => {
+  const v=S.ui.draft[k]==null?"":String(S.ui.draft[k]);
+  const opt = pairs => pairs.map(([a,b])=>`<option value="${esc(a)}" ${v===String(a)?"selected":""}>${esc(b)}</option>`).join("");
+  const body = o.groups ? o.groups.map(([g,arr])=>`<optgroup label="${esc(g)}">${opt(arr.map(x=>[x,x]))}</optgroup>`).join("") : opt(optList(opts));
+  return `<label class="f">${labelHtml(label,o)}<select class="in" id="f-${k}" data-f="${k}"><option value="">${o.empty||"বেছে নিন"}</option>${body}</select>${errHtml(k)}</label>`;
+};
+/* tap chips for small sets */
+const chipF = (k,label,opts,o={}) => {
+  const v=S.ui.draft[k]==null?"":String(S.ui.draft[k]);
+  return `<div class="f">${labelHtml(label,o)}<div class="chips" role="group" aria-label="${esc(label)}">${optList(opts).map(([a,b])=>`<button type="button" class="chip" data-chip="${k}" data-val="${esc(a)}" aria-pressed="${v===String(a)}">${esc(b)}</button>`).join("")}</div>${errHtml(k)}</div>`;
+};
+function dobSel(){
+  const [y,m,d]=(S.ui.draft.dob||"").split("-"); const p=S.ui.draft._dob||{y:y||"",m:m?String(Number(m)):"",d:d?String(Number(d)):""};
+  const s=(part,ph,pairs)=>`<select class="in" data-dob="${part}" aria-label="${ph}"><option value="">${ph}</option>${pairs.map(([a,b])=>`<option value="${a}" ${String(p[part])===String(a)?"selected":""}>${b}</option>`).join("")}</select>`;
+  return `<div class="f"><span>জন্ম তারিখ <i>(ঐচ্ছিক)</i></span><div class="dob">${s("d","দিন",Array.from({length:31},(_,i)=>[i+1,bn(i+1)]))}${s("m","মাস",MONTHS.map((x,i)=>[i+1,x]))}${s("y","সাল",YEARS(new Date().getFullYear()-15,1945).map(x=>[x,bn(x)]))}</div></div>`;
+}
+VIEWS.join = () => {
+  if(isAdmin()) return `<div class="card lock">${ic("shield")}<h2 style="font-size:18px">আপনি অ্যাডমিন হিসেবে লগইন আছেন</h2><p class="muted">সদস্য হিসেবে নিবন্ধন করতে আগে লগআউট করুন।</p></div>`;
+  if(S.mode==="db" && S.readOnly) return `<div class="card lock">${ic("lock")}<h2 style="font-size:18px">শুধু দেখার অনুমতি আছে</h2><p class="muted">প্রোফাইল তৈরি করতে যিনি লিংক পাঠিয়েছেন তাঁকে আপনাকে “Contributor” হিসেবে যোগ করতে বলুন।</p></div>`;
+  if(me() && !S.ui.editing){ S.ui.draft=editDraft(); S.ui.editing=true; }
+  if(!S.ui.draft) S.ui.draft=freshDraft();
+  clampStep(); const d=S.ui.draft, st=S.ui.step, ed=S.ui.editing;
+  let body="";
+  if(st===1){
+    body=`${fld("name","আপনার নাম",{req:true,ph:"পূর্ণ নাম",ac:"name"})}
+    <div class="f"><span>কোন তথ্য দিয়ে ${ed?"লগইন করেন":"লগইন করবেন"}?</span><div class="chips">${Object.entries(METHODS).map(([k,l])=>`<button class="chip" type="button" data-method="${k}" aria-pressed="${d.method===k}">${l}</button>`).join("")}</div></div>
+    ${fld("loginId",METHODS[d.method]||"আইডি",{type:d.method==="email"?"email":"text",im:["mobile","whatsapp"].includes(d.method)?"tel":undefined,ph:d.method==="email"?"name@example.com":["mobile","whatsapp"].includes(d.method)?"০১XXXXXXXXX":"নম্বর লিখুন",ac:d.method==="email"?"email":"tel"})}
+    ${fld("pw",ed?"নতুন পাসওয়ার্ড":"পাসওয়ার্ড",{type:"password",req:!ed,hint:ed?"(বদলাতে চাইলে লিখুন)":"(কমপক্ষে ৪ অক্ষর, লগইনে লাগবে)",ac:"new-password"})}`;
+  } else if(st===2){
+    const ph=safeImg(d.photo);
+    body=`<div class="row" style="margin-bottom:16px">${avatar(d,"lg")}<div><label class="btn btn-ghost btn-sm" style="cursor:pointer">ছবি ${ph?"বদলান":"যোগ করুন"}<input type="file" accept="image/*" data-photo class="hidden"></label>${ph?`<button class="btn btn-sm" style="background:none;border:0;color:var(--warn)" type="button" data-act="rm-photo">সরান</button>`:""}<div class="hint">ঐচ্ছিক। ছবি ছোট করে সংরক্ষণ হবে।</div></div></div>
+    ${chipF("dept","বিভাগ",DEPT)}
+    ${chipF("status","এখন কোথায় আছেন",{onboard:"⚓ জাহাজে",ashore:"ডাঙায়"})}
+    ${sel("rank","র‍্যাংক",null,{groups:d.dept==="engine"?[RANK_GROUPS[1],RANK_GROUPS[0],RANK_GROUPS[2]]:RANK_GROUPS})}
+    <div class="grid2">${sel("institute","প্রতিষ্ঠান",INSTITUTES)}${sel("batch","ব্যাচ নং",BATCHES.map(b=>[b,bn(b)]))}</div>
+    ${chipF("blood","রক্তের গ্রুপ",BLOOD)}
+    <div class="grid2">${fld("cdc","CDC No",{max:30,ph:"যেমন C/O/12345"})}${fld("cadet","Cadet No",{max:30})}</div>
+    ${dobSel()}
+    <div class="f"><span>সর্বশেষ কোম্পানি <i>(ঐচ্ছিক)</i></span>
+    ${(d.companies||[]).map((c,i)=>`<div class="co-row"><input class="in" id="co-${i}-company" data-co="${i}:company" placeholder="কোম্পানির নাম" value="${esc(c.company||"")}" maxlength="80" aria-label="কোম্পানি"><select class="in" data-co="${i}:rank" aria-label="র‍্যাংক"><option value="">র‍্যাংক</option>${RANKS.map(r=>`<option ${c.rank===r?"selected":""}>${esc(r)}</option>`).join("")}</select><select class="in" data-co="${i}:year" aria-label="সাল"><option value="">সাল</option>${YEARS(new Date().getFullYear(),1980).map(y=>`<option value="${y}" ${String(c.year)===y?"selected":""}>${bn(y)}</option>`).join("")}</select><button class="icon-btn" type="button" style="color:var(--ink-2)" data-rm-co="${i}" aria-label="সরান">${ic("close")}</button></div>`).join("")}
+    <button class="btn btn-ghost btn-sm" type="button" data-act="add-co">${ic("plus","width=18 height=18")}আরেকটি কোম্পানি</button></div>`;
+  } else {
+    const permSame = d.permSame!==false && (!d.permDistrict || (d.permDistrict===d.presentDistrict && (d.permAddr||"")===(d.presentAddr||"")));
+    body=`${fld("mobile","মোবাইল নম্বর",{type:"tel",im:"tel",ac:"tel"})}
+    <label class="check"><input type="checkbox" data-same="wa" ${!d.whatsapp||d.whatsapp===d.mobile?"checked":""}> WhatsApp-ও এই নম্বরে</label>
+    ${d.whatsapp&&d.whatsapp!==d.mobile||d.waDiff?fld("whatsapp","WhatsApp নম্বর",{type:"tel",im:"tel"}):""}
+    ${fld("email","ইমেইল",{type:"email",ac:"email",hint:"(ঐচ্ছিক)"})}
+    ${chipF("prefContact","কীভাবে যোগাযোগ করলে সুবিধা",PREF_CONTACT)}
+    ${sel("presentDistrict","বর্তমান ঠিকানা: জেলা",DISTRICTS)}
+    ${fld("presentAddr","এলাকা / রাস্তা",{area:true,hint:"(ঐচ্ছিক)",ph:"যেমন: আগ্রাবাদ, বাসা ১২"})}
+    <label class="check"><input type="checkbox" data-same="addr" ${permSame?"checked":""}> স্থায়ী ঠিকানা একই</label>
+    ${permSame?"":`${sel("permDistrict","স্থায়ী ঠিকানা: জেলা",DISTRICTS)}${fld("permAddr","গ্রাম / এলাকা",{area:true,hint:"(ঐচ্ছিক)"})}`}
+    ${d.status==="onboard"?fld("ship","জাহাজের নাম / পোর্ট",{hint:"(ঐচ্ছিক)"}):sel("location","এখন কোন জেলায় আছেন",DISTRICTS,{hint:"(মানচিত্রে দেখাবে)",empty:"বর্তমান ঠিকানার জেলা"})}
+    ${fld("markaz","নিকটবর্তী মসজিদ / মারকাজ",{hint:"(ঐচ্ছিক)",ph:"যেমন: আগ্রাবাদ মসজিদ"})}
+    ${fld("altContact","বিকল্প যোগাযোগ",{hint:"(ঐচ্ছিক, পরিবারের কারো নম্বর)"})}`;
+  }
+  return `<nav class="stepper" aria-label="ধাপ">${STEP_TITLES.map((t,i)=>`<button type="button" data-step="${i+1}" class="${i+1===st?"cur":i+1<st?"done":""}" ${i+1===st?'aria-current="step"':""}><b>${bn(i+1)}</b><span>${t}</span></button>`).join("")}</nav>
+  <h2 style="margin:14px 0 14px;font-size:21px">${STEP_TITLES[st-1]}</h2>
+  ${body}
+  <div class="step-bar">
+    ${st>1?`<button class="btn btn-ghost" data-act="step-back">${ic("back","width=18 height=18")}আগে</button>`:`<span></span>`}
+    ${st<3?`<button class="btn btn-primary" data-act="step-next">পরের ধাপ</button>`:`<button class="btn btn-primary" data-act="submit-profile">${ed?"সংরক্ষণ করুন":"নিবন্ধন সম্পন্ন করুন"}</button>`}
+  </div>
+  ${st<3?`<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="submit-profile">${ed?"এখনই সংরক্ষণ করুন":"এখনই জমা দিন, বাকিটা পরে"}</button>`:""}
+  <p class="hint" style="text-align:center;margin-top:10px">${ed?"যেকোনো ধাপে গিয়ে বদলাতে পারেন।":"শুধু নাম দিলেই জমা দেওয়া যায়। লেখা এই ডিভাইসে খসড়া হিসেবে জমা থাকছে।"}</p>`;
+};
+function clampStep(){ if(S.ui.step>3) S.ui.step=3; }
+function setStep(n){ if(S.ui.step===1) prefillFromLogin(); S.ui.step=Math.min(3,Math.max(1,n)); S.ui.codeSent=false; saveDraft(); render(); window.scrollTo(0,0); }
+function validateAll(){
+  const d=S.ui.draft, e={}; let step=0; const bad=(k,msg,s)=>{ e[k]=msg; if(!step||s<step) step=s; };
+  if(!String(d.name||"").trim()) bad("name","নাম লিখুন",1);
+  const anyId=[d.loginId,d.mobile,d.email,d.whatsapp,d.cdc,d.cadet].some(x=>String(x||"").trim());
+  if(!anyId) bad("loginId","লগইনের জন্য মোবাইল, ইমেইল বা CDC নম্বরের যেকোনো একটি দিন",1);
+  if(d.method==="email" && d.loginId && !/^\S+@\S+\.\S+$/.test(d.loginId)) bad("loginId","সঠিক ইমেইল লিখুন",1);
+  if(d.email && !/^\S+@\S+\.\S+$/.test(d.email)) bad("email","সঠিক ইমেইল লিখুন",3);
+  if(!S.ui.editing){ const ex=d.loginId&&findMember(d.loginId); if(ex) bad("loginId","এই তথ্য দিয়ে আগেই নিবন্ধন হয়েছে; লগইন করুন",1); if(!d.pw||String(d.pw).length<4) bad("pw","কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন",1); } else if(d.pw && String(d.pw).length<4) bad("pw","কমপক্ষে ৪ অক্ষর দিন",1);
+  if(d.cdc && list("members").some(m=>m.id!==S.meId && m.cdc && m.cdc.trim()===d.cdc.trim())) bad("cdc","এই CDC নম্বর দিয়ে আরেকজন নিবন্ধিত আছেন",2);
+  S.ui.errors=e; return step;
+}
+function prefillFromLogin(){ const d=S.ui.draft; if(!d) return; const k={mobile:"mobile",email:"email",whatsapp:"whatsapp",cdc:"cdc",cadet:"cadet"}[d.method]; if(k && d.loginId && !d[k]) d[k]=d.loginId.trim(); if(d.method==="whatsapp" && d.loginId && !d.mobile) d.mobile=d.loginId.trim(); if(d.method==="mobile" && d.loginId && !d.whatsapp && !d.waDiff) d.whatsapp=d.loginId.trim(); }
+async function submitProfile(){
+  prefillFromLogin();
+  const badStep=validateAll(); if(badStep){ S.ui.step=badStep; render(); toast("একটি ঘর ঠিক করুন"); const e=document.querySelector(".err"); if(e) e.scrollIntoView({block:"center"}); return; }
+  const d=clone(S.ui.draft); const ed=S.ui.editing; const old=me();
+  delete d._dob; delete d.id; delete d.waDiff; delete d.permSame;
+  if(!d.whatsapp) d.whatsapp=d.mobile||"";
+  if(!d.permDistrict){ d.permDistrict=d.presentDistrict||""; d.permAddr=d.presentAddr||""; }
+  const newPw=d.pw; delete d.pw; delete d.pwHash; delete d.pwSalt; if(old){ if(old.pwHash){ d.pwHash=old.pwHash; d.pwSalt=old.pwSalt; } else if(old.pw!=null) d.pw=old.pw; } if(newPw){ delete d.pw; Object.assign(d,await makePw(newPw)); }
+  d.companies=(d.companies||[]).filter(c=>c.company||c.rank||c.year);
+  d.trips = old ? (old.trips||[]) : (d.trips||[]);
+  d.approved = old ? !!old.approved : isAdmin();
+  d.createdAt = old ? (old.createdAt||Date.now()) : Date.now();
+  d.updatedAt = Date.now();
+  const id = old ? S.meId : newId();
+  if(!id){ toast("প্রোফাইল তৈরি করতে সাইন ইন প্রয়োজন"); return; }
+
+  if(!(await put("members",id,d))) return;
+  if(!old) setSession({t:"m",id});
+  S.ui.draft=null; S.ui.editing=false; S.ui.step=1; S.ui.errors={}; S.ui.codeSent=false;
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  if(S.mode==="local") lsSave();
+  toast(ed?"প্রোফাইল সংরক্ষণ হয়েছে":(d.approved?"নিবন্ধন সম্পন্ন হয়েছে":"নিবন্ধন জমা হয়েছে, অনুমোদনের অপেক্ষায়"));
+  go(ed?"profile":"home");
+}
+function startEdit(step){ S.ui.draft=editDraft(); S.ui.editing=true; S.ui.step=step||1; S.ui.errors={}; S.ui.codeSent=false; go("join"); }
+
+/* login */
+function loginTabs(cur){ return `<div class="seg" role="tablist" style="margin-bottom:14px"><button role="tab" data-go="login" aria-pressed="${cur==="m"}">সদস্য লগইন</button><button role="tab" data-go="adminlogin" aria-pressed="${cur==="a"}">অ্যাডমিন লগইন</button></div>`; }
+const pwInput = (name,label,ac,ph) => `<label class="f"><span>${label}</span><div class="pw-wrap"><input class="in" type="password" name="${name}" required autocomplete="${ac}" ${ph?`placeholder="${ph}"`:""}><button type="button" class="pw-eye" data-act="toggle-pw" aria-label="পাসওয়ার্ড দেখান">দেখান</button></div></label>`;
+VIEWS.login = () => `${loginTabs("m")}<div class="card"><form data-form="login">
+  <label class="f"><span>মোবাইল, ইমেইল, WhatsApp, CDC বা Cadet নম্বর</span><input class="in" name="id" required autocomplete="username" placeholder="যেমন 01XXXXXXXXX"></label>
+  ${pwInput("pw","পাসওয়ার্ড","current-password")}
+  <label class="check"><input type="checkbox" name="remember" checked> এই ডিভাইসে লগইন থাকুক</label>
+  <div id="login-err" class="err" style="margin:-6px 0 10px" role="alert"></div>
+  <button class="btn btn-primary btn-block" type="submit">লগইন করুন</button></form>
+  <p class="small" style="text-align:center;margin:14px 0 0"><button class="linkish" data-act="forgot">পাসওয়ার্ড ভুলে গেছেন?</button></p></div>
+  <p class="small muted" style="text-align:center">নতুন? <a href="#join">নিবন্ধন করুন</a></p>`;
+VIEWS.adminlogin = () => {
+  const ready = S.mode==="local" || S.loaded.has("admins");
+  const none = ready && list("admins").length===0;
+  return `${loginTabs("a")}<div class="card"><div class="row" style="margin-bottom:12px">${ic("shield","width=26 height=26 style='color:var(--teal)'")}<div><b>অ্যাডমিন প্যানেলে প্রবেশ</b><div class="small muted">শুধু দায়িত্বপ্রাপ্ত ভাইদের জন্য</div></div></div>
+  <form data-form="adminlogin">
+  <label class="f"><span>ইউজারনেম</span><input class="in" name="u" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+  ${pwInput("pw","পাসওয়ার্ড","current-password")}
+  <div id="alogin-err" class="err" style="margin:-6px 0 10px" role="alert"></div>
+  <button class="btn btn-primary btn-block" type="submit">অ্যাডমিন হিসেবে লগইন</button></form>
+  ${none?`<div class="card small" style="margin-top:14px;background:var(--flag-soft);border:0"><b>প্রথমবার সেটআপ:</b> ইউজারনেম <b>admin</b> ও পাসওয়ার্ড <b>admin123</b> দিয়ে লগইন করুন। লগইনের পর পাসওয়ার্ড বদলে নিন।</div>`:""}
+  </div>`;
+};
+function forgotSheet(){
+  const f=S.ui.fp||{stage:1};
+  let body;
+  if(f.stage===1) body=`<form data-form="forgot1"><p class="small muted" style="margin-top:0">আপনার নিবন্ধিত মোবাইল, ইমেইল বা CDC নম্বর দিন। আমরা একটি যাচাই কোড পাঠাব।</p>
+    <label class="f"><span>মোবাইল / ইমেইল / CDC নম্বর</span><input class="in" name="id" required autocomplete="username"></label><div id="fp-err" class="err" style="margin:-6px 0 10px"></div>
+    <button class="btn btn-primary btn-block" type="submit">কোড পাঠান</button></form>`;
+  else body=`<form data-form="forgot2"><p class="small muted" style="margin-top:0">${esc(f.label)}-এ একটি কোড পাঠানো হয়েছে <i>(প্রোটোটাইপ: যেকোনো ৪ সংখ্যা)</i>।</p>
+    <label class="f"><span>যাচাই কোড</span><input class="in" name="code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+    ${pwInput("pw","নতুন পাসওয়ার্ড","new-password","কমপক্ষে ৪ অক্ষর")}
+    <div id="fp-err" class="err" style="margin:-6px 0 10px"></div>
+    <button class="btn btn-primary btn-block" type="submit">পাসওয়ার্ড সেট করে লগইন করুন</button></form>`;
+  sheet("পাসওয়ার্ড পুনরুদ্ধার", body);
+}
+function changePwSheet(kind){
+  sheet("পাসওয়ার্ড বদলান", `<form data-form="changepw" data-kind="${kind}">
+    ${pwInput("old","বর্তমান পাসওয়ার্ড","current-password")}
+    ${pwInput("pw","নতুন পাসওয়ার্ড","new-password","কমপক্ষে ৪ অক্ষর")}
+    <div id="cp-err" class="err" style="margin:-6px 0 10px"></div>
+    <button class="btn btn-primary btn-block" type="submit">পাসওয়ার্ড বদলান</button></form>`);
+}
+function adminMemberForm(){
+  const opt=(pairs,empty)=>`<option value="">${empty||"বেছে নিন"}</option>`+pairs.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join("");
+  const tmp=String(Math.floor(100000+Math.random()*900000));
+  sheet("নতুন সদস্য যোগ করুন", `<form data-form="adminmember">
+    <p class="small muted" style="margin-top:0">ভাইয়ের মূল তথ্য দিন। বাকি তথ্য ভাই নিজে লগইন করে পূরণ করতে পারবেন।</p>
+    <label class="f"><span>নাম <em>*</em></span><input class="in" name="name" required maxlength="80"></label>
+    <label class="f"><span>মোবাইল নম্বর <em>*</em> <i>(এটি দিয়েই লগইন করবেন)</i></span><input class="in" name="mobile" required type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+    <div class="grid2"><label class="f"><span>বিভাগ</span><select class="in" name="dept">${opt(Object.entries(DEPT))}</select></label><label class="f"><span>র‍্যাংক</span><select class="in" name="rank">${opt(RANKS.map(r=>[r,r]))}</select></label></div>
+    <div class="grid2"><label class="f"><span>ব্যাচ নং</span><select class="in" name="batch">${opt(BATCHES.map(b=>[b,bn(b)]))}</select></label><label class="f"><span>রক্তের গ্রুপ</span><select class="in" name="blood">${opt(BLOOD.map(b=>[b,b]))}</select></label></div>
+    <div class="grid2"><label class="f"><span>জেলা</span><select class="in" name="district">${opt(DISTRICTS.map(d=>[d,d]))}</select></label><label class="f"><span>এখন আছেন</span><select class="in" name="status"><option value="ashore">ডাঙায়</option><option value="onboard">জাহাজে</option></select></label></div>
+    <label class="f"><span>CDC No</span><input class="in" name="cdc" maxlength="30"></label>
+    <label class="f"><span>প্রাথমিক পাসওয়ার্ড <em>*</em> <i>(স্বয়ংক্রিয়ভাবে তৈরি, চাইলে বদলান)</i></span><input class="in" name="pw" required value="${tmp}" maxlength="30"></label>
+    <div id="am-err" class="err" style="margin:-6px 0 10px" role="alert"></div>
+    <button class="btn btn-primary btn-block" type="submit">সদস্য যোগ করুন</button></form>`);
+}
+function adminForm(){
+  sheet("নতুন অ্যাডমিন যোগ করুন", `<form data-form="newadmin">
+    <label class="f"><span>নাম <em>*</em></span><input class="in" name="name" required maxlength="80"></label>
+    <label class="f"><span>ইউজারনেম <em>*</em> <i>(ইংরেজি ছোট হাতের অক্ষর ও সংখ্যা)</i></span><input class="in" name="u" required maxlength="30" pattern="[a-zA-Z0-9_.\\-]{3,30}" autocapitalize="none" spellcheck="false"></label>
+    ${pwInput("pw","প্রাথমিক পাসওয়ার্ড","new-password","কমপক্ষে ৪ অক্ষর")}
+    <label class="f"><span>দায়িত্ব</span><select class="in" name="role"><option value="admin">অ্যাডমিন: নোটিশ, ইভেন্ট, অনুমোদন</option><option value="super">প্রধান অ্যাডমিন: অন্য অ্যাডমিনও পরিচালনা</option></select></label>
+    <div id="na-err" class="err" style="margin:-6px 0 10px"></div>
+    <button class="btn btn-primary btn-block" type="submit">অ্যাডমিন যোগ করুন</button></form>`);
+}
+function adminCard(){
+  const a=myAdmin(); if(!a) return "";
+  return `<div class="card"><div class="row">${`<div class="av lg" style="border-radius:20px">${ic("shield","width=40 height=40")}</div>`}<div class="grow"><h2 style="margin:0;font-size:21px">${esc(a.name||a.id)}</h2><p class="muted" style="margin:2px 0 6px">@${esc(a.id)}</p><span class="tag teal">${a.role==="super"?"প্রধান অ্যাডমিন":"অ্যাডমিন"}</span></div></div></div>
+  <div class="stack" style="margin-top:12px"><a class="btn btn-primary btn-block" href="#admin">${ic("shield","width=20 height=20")}অ্যাডমিন প্যানেল</a>
+  <button class="btn btn-ghost btn-block" data-act="change-pw-admin">পাসওয়ার্ড বদলান</button>
+  <button class="btn btn-ghost btn-block" data-act="logout">${ic("out","width=20 height=20")}লগআউট</button></div>`;
+}
+
+/* settings */
+VIEWS.prefs = () => {
+  const m=me(), a=myAdmin();
+  return `<h2 class="sec" style="margin-top:0">অ্যাকাউন্ট</h2>
+  <div class="card row">${m?avatar(m):`<div class="av">${ic("shield","width=22 height=22")}</div>`}<div class="grow"><b>${esc(m?m.name:(a&&a.name)||"")}</b><div class="small muted">${m?esc(m.loginId||m.mobile||m.email||""):"@"+esc(a?a.id:"")+" · অ্যাডমিন"}</div></div></div>
+  <div class="stack" style="margin-top:10px">
+    ${m?`<button class="list-item" data-act="edit-profile"><h3>প্রোফাইল সম্পাদনা</h3><p>নাম, র‍্যাংক, যোগাযোগ, ঠিকানা</p></button>`:""}
+    <button class="list-item" data-act="${m?"change-pw-member":"change-pw-admin"}"><h3>পাসওয়ার্ড বদলান</h3><p>নিরাপত্তার জন্য মাঝে মাঝে বদলে নিন</p></button>
+  </div>
+  <h2 class="sec">চেহারা</h2>
+  <div class="seg" role="group" aria-label="থিম">${[["light","☀ হালকা"],["dark","☾ গাঢ়"]].map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${PREFS.theme===k}">${l}</button>`).join("")}</div>
+  <h2 class="sec">ডেটা সাশ্রয়</h2>
+  <div class="card"><label class="check" style="margin:0"><input type="checkbox" data-act="saver" ${PREFS.saver?"checked":""}> ছবি লোড করবেন না, শুধু লেখা দেখান</label><p class="hint">দুর্বল ইন্টারনেট বা সমুদ্রে থাকার সময় চালু রাখুন।</p></div>
+  <h2 class="sec">তথ্য ও সিঙ্ক</h2>
+  <div class="card small stack">
+    <div class="row">${ic("wifi","width=20 height=20")}<span class="grow">${S.mode==="db"?"শেয়ার্ড ডাটাবেস: সব ভাই একই তথ্য দেখেন, লাইভ আপডেট হয়।":"এই ডিভাইসে সংরক্ষিত (লোকাল স্টোরেজ)। অন্য ডিভাইসে এই তথ্য দেখা যাবে না।"}</span></div>
+    ${S.mode==="db"?`<div class="muted">সর্বশেষ সিঙ্ক: ${S.lastSync?new Date(S.lastSync).toLocaleTimeString("bn-BD"):"চলছে…"}। অফলাইনে থাকলে শেষ দেখা তথ্য দেখাবে, সংযোগ ফিরলে নিজে থেকেই আপডেট হবে।</div>`:""}
+    ${S.mode==="local"&&a?`<button class="btn btn-danger btn-sm" data-act="reset-local">এই ডিভাইসের সব তথ্য মুছুন</button>`:""}
+  </div>
+  <button class="btn btn-ghost btn-block" style="margin-top:18px" data-act="logout">${ic("out","width=20 height=20")}লগআউট</button>`;
+};
+
+/* admin */
+VIEWS.admin = () => {
+  if(!isAdmin()) return `<div class="card lock">${ic("shield")}<h2 style="font-size:18px">শুধু অ্যাডমিনদের জন্য</h2></div>`;
+  const all=list("members"); const pending=all.filter(m=>!m.approved).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  const ok=all.filter(m=>m.approved);
+  const by=(f)=>{ const c={}; ok.forEach(m=>{ const k=f(m); if(k) c[k]=(c[k]||0)+1; }); return Object.entries(c).sort((a,b)=>b[1]-a[1]); };
+  const bars=(rows,label=x=>x)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return rows.length?rows.slice(0,6).map(([k,n])=>`<div class="bar-row"><span>${esc(label(k))}</span><i style="width:${Math.max(4,n/mx*100)}%"></i><b>${bn(n)}</b></div>`).join(""):`<p class="muted small">এখনো তথ্য নেই।</p>`; };
+  const pendExp=list("experiences").filter(x=>!x.approved).length;
+  const hasSample=COLS.some(c=>list(c).some(x=>x.sample));
+  const meA=myAdmin()||{};
+  return `${meA.mustChange?`<div class="card row" style="background:var(--flag-soft);border:0;margin-bottom:12px"><span class="grow small"><b>নিরাপত্তা:</b> আপনি এখনো প্রাথমিক পাসওয়ার্ড ব্যবহার করছেন।</span><button class="btn btn-primary btn-sm" data-act="change-pw-admin">এখনই বদলান</button></div>`:""}<div class="stats" style="margin-top:0"><div><b>${bn(ok.length)}</b><span>যাচাইকৃত</span></div><div><b>${bn(pending.length)}</b><span>অপেক্ষমাণ</span></div><div><b>${bn(ok.filter(m=>m.status==="onboard").length)}</b><span>জাহাজে</span></div></div>
+  <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary grow" data-act="admin-add-member">${ic("plus","width=20 height=20")}নতুন সদস্য যোগ করুন</button><a class="btn btn-ghost grow" href="#search">${ic("search","width=20 height=20")}সব সদস্য</a></div>
+  <h2 class="sec">অনুমোদনের অপেক্ষায় (${bn(pending.length)})</h2>
+  <div class="stack">${pending.length?pending.map(m=>`<div class="card"><div class="row">${avatar(m)}<div class="grow"><b>${esc(m.name)}</b><div class="small muted">${esc(m.rank||"")} · ব্যাচ ${esc(bn(m.batch||""))} · ${esc(m.institute||"")}</div><div class="small">CDC: <b>${esc(m.cdc||"-")}</b> · Cadet: <b>${esc(m.cadet||"-")}</b></div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn btn-primary btn-sm grow" data-approve="${esc(m.id)}">অনুমোদন দিন</button><button class="btn btn-ghost btn-sm" data-member="${esc(m.id)}">বিস্তারিত</button><button class="btn btn-danger btn-sm" data-reject="${esc(m.id)}">বাতিল</button></div></div>`).join(""):`<div class="card empty">কোনো আবেদন অপেক্ষায় নেই।</div>`}</div>
+  <h2 class="sec">কনটেন্ট</h2>
+  <div class="qa-grid"><a href="#notices" data-act="new-notice">${ic("bell")}নোটিশ</a><a href="#events" data-act="new-event">${ic("cal")}ইভেন্ট</a><a href="#deen" data-new-lib="pro">${ic("book")}পেশাগত বই</a><a href="#deen" data-new-lib="islamic">${ic("book")}ইসলামিক</a></div>
+  ${pendExp?`<button class="list-item" style="margin-top:10px" data-deen="exp"><h3>${bn(pendExp)}টি অভিজ্ঞতা প্রকাশের অপেক্ষায়</h3><p>পড়ে প্রকাশ করুন বা মুছে দিন</p></button>`:""}
+  <h2 class="sec">পরিসংখ্যান</h2>
+  <div class="card"><h3 style="font-size:15px;margin:0 0 8px">বিভাগ অনুযায়ী</h3>${bars(by(m=>m.dept),k=>DEPT[k]||k)}<h3 style="font-size:15px;margin:14px 0 8px">শীর্ষ জেলা</h3>${bars(by(m=>{const l=memberLoc(m);return l==="sea"?"জাহাজে":l;}))}<h3 style="font-size:15px;margin:14px 0 8px">র‍্যাংক</h3>${bars(by(m=>m.rank))}</div>
+  <h2 class="sec">অ্যাডমিন অ্যাকাউন্ট</h2>
+  <div class="stack">${list("admins").sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<div class="card row"><div class="av">${ic("shield","width=22 height=22")}</div><div class="grow"><b>${esc(a.name||a.id)}</b><div class="small muted">@${esc(a.id)} · ${a.role==="super"?"প্রধান অ্যাডমিন":"অ্যাডমিন"}${a.id===S.session.id?" · আপনি":""}</div></div>${isSuper()&&a.id!==S.session.id?`<button class="btn btn-danger btn-sm" data-del="admins:${esc(a.id)}">সরান</button>`:""}</div>`).join("")}</div>
+  <div class="row wrap" style="margin-top:10px">${isSuper()?`<button class="btn btn-ghost btn-sm" data-act="new-admin">${ic("plus","width=18 height=18")}নতুন অ্যাডমিন</button>`:""}<button class="btn btn-ghost btn-sm" data-act="change-pw-admin">আমার পাসওয়ার্ড বদলান</button></div>
+  <h2 class="sec">নমুনা তথ্য</h2>
+  <div class="card small"><p style="margin-top:0">প্রোটোটাইপ দেখানোর জন্য কিছু নমুনা ভাই, নোটিশ, ইভেন্ট ও বই যোগ করতে পারেন। পরে এক চাপে সব মুছে ফেলা যাবে।</p>
+  <p class="muted" style="margin-top:0">নমুনা সদস্য হিসেবে লগইন করতে: <b>01700000000</b>, পাসওয়ার্ড <b>1234</b></p><div class="row wrap"><button class="btn btn-ghost btn-sm" data-act="add-samples">নমুনা তথ্য যোগ করুন</button>${hasSample?`<button class="btn btn-danger btn-sm" data-act="rm-samples">নমুনা তথ্য মুছুন</button>`:""}</div></div>`;
+};
+/* ---------- sample data ---------- */
+function addDays(n){ const d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+async function addSamples(){
+  const spw=await makePw("1234");
+  const priv={contact:"members",address:"members",dob:"members",journey:"members"};
+  const people=[
+    ["মোঃ আব্দুল্লাহ আল মামুন","Chief Officer","nautical","onboard","চট্টগ্রাম","B+","45"],
+    ["রাশেদুল ইসলাম","2nd Engineer","engine","ashore","চট্টগ্রাম","O+","48"],
+    ["তানভীর আহমেদ","3rd Officer","nautical","ashore","ঢাকা","A+","52"],
+    ["মাহমুদুল হাসান","Chief Engineer","engine","onboard","খুলনা","AB+","38"],
+    ["সাইফুল ইসলাম","Deck Cadet","nautical","ashore","বরিশাল","O-","56"],
+    ["ইমরান হোসেন","4th Engineer","engine","ashore","সিলেট","B-","54"],
+    ["নাজমুল হক","Master","nautical","ashore","কুমিল্লা","A-","31"],
+    ["ফাহিম রহমান","Engine Cadet","engine","ashore","রাজশাহী","O+","57"]
+  ];
+  const tripsFor=i=>[{id:"s"+i+"a",type:"d3",month:1,year:2020,place:"কাকরাইল মারকাজ"},...(i%2?[{id:"s"+i+"b",type:"c1",month:6,year:2022,place:"চট্টগ্রাম"}]:[]),...(i===3?[{id:"s3c",type:"c3",month:2,year:2019,place:"সিলেট"},{id:"s3d",type:"foreign",month:9,year:2023,place:"মারকাজ",country:"মালয়েশিয়া"}]:[])];
+  const writes=[];
+  people.forEach((p,i)=>writes.push(["members","sample-m"+i,{sample:true,name:p[0]+" (নমুনা)",rank:p[1],dept:p[2],status:p[3],location:p[3]==="ashore"?p[4]:"",presentDistrict:p[4],permDistrict:p[4],presentAddr:"নমুনা ঠিকানা",permAddr:"নমুনা ঠিকানা",blood:p[5],batch:p[6],institute:INSTITUTES[i%3],cdc:"C/O/"+(10000+i*137),mobile:"0170000000"+i,method:"mobile",loginId:"0170000000"+i,pwSalt:spw.pwSalt,pwHash:spw.pwHash,privacy:priv,companies:[{company:"নমুনা শিপিং লাইন",rank:p[1],year:"2024"}],trips:tripsFor(i),markaz:p[4]+" কেন্দ্রীয় মসজিদ",approved:true,createdAt:Date.now()-i*86400000,prefContact:"whatsapp"}]));
+  writes.push(["notices","sample-n1",{sample:true,title:"মাসিক মাশওয়ারা এই শুক্রবার (নমুনা)",body:"চট্টগ্রামে অবস্থানরত ভাইয়েরা আসরের পর মাশওয়ারায় উপস্থিত থাকবেন, ইনশাআল্লাহ।",category:"general",pinned:true,at:Date.now()-3600000}]);
+  writes.push(["notices","sample-n2",{sample:true,title:"জরুরি O− রক্ত প্রয়োজন (নমুনা)",body:"এক ভাইয়ের বাবার অপারেশনের জন্য ঢাকায় ২ ব্যাগ O− রক্ত প্রয়োজন। পারলে অ্যাডমিনের সাথে যোগাযোগ করুন।",category:"blood",pinned:false,at:Date.now()-86400000}]);
+  writes.push(["notices","sample-n3",{sample:true,title:"নতুন ভাইদের স্বাগতম (নমুনা)",body:"এই মাসে যারা যুক্ত হয়েছেন, সবাই নিজের প্রোফাইল ও সফরের তথ্য পূরণ করে নিন।",category:"general",pinned:false,at:Date.now()-3*86400000}]);
+  writes.push(["events","sample-e1",{sample:true,name:"মেরিনার ভাইদের জোড় (নমুনা)",type:"jor",start:addDays(12),end:addDays(13),place:"চট্টগ্রাম",details:"দুই দিনের জোড়। বিছানাপত্র সাথে আনবেন।"}]);
+  writes.push(["events","sample-e2",{sample:true,name:"বিশ্ব ইজতেমা (নমুনা)",type:"ijtema",start:addDays(60),end:addDays(62),place:"টঙ্গী, গাজীপুর",details:"মেরিনার ভাইদের জন্য আলাদা খিত্তার ব্যবস্থা নিয়ে মাশওয়ারা হবে।"}]);
+  writes.push(["events","sample-e3",{sample:true,name:"ঢাকা মাসিক মাশওয়ারা (নমুনা)",type:"mashwara",start:addDays(-20),end:addDays(-20),place:"কাকরাইল, ঢাকা"}]);
+  writes.push(["library","sample-l1",{sample:true,kind:"pro",title:"Seamanship Techniques",author:"D. J. House",note:"ডেক অফিসারদের জন্য মৌলিক বই",at:Date.now()}]);
+  writes.push(["library","sample-l2",{sample:true,kind:"pro",title:"Reeds Vol 8: General Engineering Knowledge for Marine Engineers",author:"Reeds",note:"ইঞ্জিন বিভাগের CoC প্রস্তুতি",at:Date.now()-1}]);
+  writes.push(["library","sample-l3",{sample:true,kind:"islamic",title:"ফাজায়েলে আমল",author:"মাওলানা জাকারিয়া কান্ধলভী (রহ.)",at:Date.now()}]);
+  writes.push(["qa","sample-q1",{sample:true,by:"sample-m1",topic:"deen",text:"জাহাজে কিবলা ও নামাজের ওয়াক্ত কীভাবে ঠিক করব?",at:Date.now()-7200000,answers:[{by:"sample-m0",text:"জাহাজের কম্পাস দিয়ে কিবলা ঠিক করে নিন, আর অবস্থান অনুযায়ী ওয়াক্ত দেখায় এমন অ্যাপ ব্যবহার করুন। বিস্তারিত মাসআলা আলেমদের কাছে জেনে নিন।",at:Date.now()-3600000,best:true}]}]);
+  writes.push(["experiences","sample-x1",{sample:true,by:"sample-m3",title:"ইঞ্জিন রুমের ডিউটির মাঝে জামাত (নমুনা)",body:"ক্যাপ্টেনের সাথে কথা বলে ওয়াচের সময় একটু বদলে নিয়েছিলাম। এখন জাহাজে তিনজন ভাই মিলে জামাতে নামাজ পড়ি।",approved:true,at:Date.now()-5*86400000}]);
+  if(S.mode==="local"){ writes.forEach(([c,id,v])=>{ S.data[c][id]=v; }); lsSave(); render(); }
+  else { for(const [c,id,v] of writes){ const ok=await put(c,id,v); if(!ok) break; } }
+  toast("নমুনা তথ্য যোগ হয়েছে");
+}
+async function removeSamples(){
+  const rm=[]; COLS.forEach(c=>list(c).forEach(x=>{ if(x.sample) rm.push([c,x.id]); }));
+  if(S.mode==="local"){ rm.forEach(([c,id])=>delete S.data[c][id]); lsSave(); render(); }
+  else { for(const [c,id] of rm){ await del(c,id); } }
+  toast("নমুনা তথ্য মুছে ফেলা হয়েছে");
+}
+
+/* ---------- photo ---------- */
+function readPhoto(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{ const img=new Image(); img.onload=()=>{ const max=240, s=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement("canvas"); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext("2d").drawImage(img,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",0.72)); }; img.onerror=rej; img.src=fr.result; };
+    fr.onerror=rej; fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- interactions ---------- */
+function armed(el,label){ if(el.dataset.armed==="1") return true; el.dataset.armed="1"; const t=el.textContent; el.textContent=label||"নিশ্চিত? আবার চাপুন"; setTimeout(()=>{ if(el.isConnected){ el.dataset.armed=""; el.textContent=t; } },3500); return false; }
+function after(routeName,fn){ if(route()===routeName){ fn(); } else { S.pending=fn; go(routeName); } }
+window.addEventListener("hashchange",()=>{ if(S.pending){ const f=S.pending; S.pending=null; setTimeout(f,0); } });
+async function updateMe(patch){ const m=me(); if(!m) return false; const d=clone(m); delete d.id; Object.assign(d,patch,{updatedAt:Date.now()}); return put("members",S.meId,d); }
+
+document.addEventListener("click", async ev=>{
+  const t=ev.target.closest("[data-act],[data-go],[data-member],[data-notice],[data-event],[data-clear],[data-div],[data-dist],[data-layer],[data-etab],[data-ptab],[data-deen],[data-new-lib],[data-edit-notice],[data-pin],[data-del],[data-edit-event],[data-rsvp],[data-edit-trip],[data-del-trip],[data-add-trip-for],[data-jvis],[data-best],[data-approve-exp],[data-approve],[data-unapprove],[data-reject],[data-status],[data-reset-pw],[data-method],[data-step],[data-chip],[data-rm-co],[data-priv],[data-theme-set]");
+  if(!t) return;
+  const ds=t.dataset;
+  if(t.tagName==="INPUT") return; // checkboxes handled on change
+  if(ds.act!==undefined && ds.act==="" ) return;
+  if(t.tagName==="A" && (ds.act||ds.newLib!==undefined||ds.deen!==undefined)) ev.preventDefault();
+  const inSheet=!!t.closest(".sheet");
+  if(ds.go){ go(ds.go); return; }
+  if(ds.member){ SHEETS.member(ds.member); return; }
+  if(ds.notice){ SHEETS.notice(ds.notice); return; }
+  if(ds.event){ SHEETS.event(ds.event); return; }
+  if(ds.clear){ delete S.ui.filters[ds.clear]; render(); return; }
+  if(ds.div){ S.ui.mapDiv = S.ui.mapDiv===ds.div?null:ds.div; S.ui.mapDist=null; render(); return; }
+  if(ds.dist){ if(S.ui.mapDist===ds.dist){ S.ui.mapDist=null; } else { S.ui.mapDist=ds.dist; S.ui.mapDiv=DIV_OF[ds.dist]; } render(); if(t.closest("svg")){ const h=document.querySelector("#view h2.sec"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); } return; }
+  if(ds.layer){ S.ui.mapLayer=ds.layer; render(); return; }
+  if(ds.etab){ S.ui.eventsTab=ds.etab; render(); return; }
+  if(ds.ptab){ S.ui.profileTab=ds.ptab; if(inSheet && S.ui.sheet) SHEETS[S.ui.sheet.kind](S.ui.sheet.id); else render(); return; }
+  if(ds.deen!==undefined){ closeAll(); S.ui.deen=ds.deen||null; after("deen",()=>{ render(); window.scrollTo(0,0); }); return; }
+  if(ds.newLib){ S.ui.deen=ds.newLib; after("deen",()=>{ render(); libForm(ds.newLib); }); return; }
+  if(ds.editNotice){ noticeForm(ds.editNotice); return; }
+  if(ds.editEvent){ eventForm(ds.editEvent); return; }
+  if(ds.pin){ const n=clone(S.data.notices[ds.pin]); n.pinned=!n.pinned; if(await put("notices",ds.pin,n)){ closeAll(); toast(n.pinned?"পিন করা হয়েছে":"পিন সরানো হয়েছে"); } return; }
+  if(ds.del){ if(!armed(t)) return; const [c,id]=ds.del.split(":"); if(await del(c,id)){ closeAll(); toast("মুছে ফেলা হয়েছে"); } return; }
+  if(ds.rsvp){ const id=ds.rsvp; const rid=rsvpId(id,S.meId); const mine=!!S.data.rsvp[rid]; const ok= mine ? await del("rsvp",rid) : await put("rsvp",rid,{event:id,member:S.meId,at:Date.now()}); if(ok){ toast(mine?"বাতিল করা হয়েছে":"আপনাকে তালিকায় রাখা হয়েছে"); SHEETS.event(id); setTimeout(()=>{ if(S.ui.sheet&&S.ui.sheet.kind==="event") SHEETS.event(id); },500); } return; }
+  if(ds.editTrip){ tripForm(ds.editTrip, ds.mid||null); return; }
+  if(ds.addTripFor){ tripForm(null, ds.addTripFor); return; }
+  if(ds.delTrip){ if(!armed(t)) return; const mid=ds.mid||null; if(mid){ const d=clone(S.data.members[mid]); d.trips=(d.trips||[]).filter(x=>x.id!==ds.delTrip); if(await put("members",mid,d)){ toast("সফর মুছে ফেলা হয়েছে"); S.ui.profileTab="j"; setTimeout(()=>SHEETS.member(mid),50); } return; } const m=me(); if(await updateMe({trips:(m.trips||[]).filter(x=>x.id!==ds.delTrip)})){ closeAll(); render(); toast("সফর মুছে ফেলা হয়েছে"); } return; }
+  if(ds.jvis){ const m=me(); if(await updateMe({privacy:Object.assign({},m.privacy||{},{journey:ds.jvis})})) toast("সংরক্ষণ হয়েছে"); return; }
+  if(ds.status){ if(await updateMe({status:ds.status})) toast(ds.status==="onboard"?"আপনি এখন জাহাজে আছেন":"আপনি এখন ডাঙায় আছেন"); return; }
+  if(ds.best){ const [qid,at]=ds.best.split(":"); const q=clone(S.data.qa[qid]); q.answers=(q.answers||[]).map(a=>Object.assign(a,{best:String(a.at)===at})); await put("qa",qid,q); return; }
+  if(ds.approveExp){ const x=clone(S.data.experiences[ds.approveExp]); x.approved=true; if(await put("experiences",ds.approveExp,x)) toast("প্রকাশ করা হয়েছে"); return; }
+  if(ds.approve||ds.unapprove){ const id=ds.approve||ds.unapprove; const m=clone(S.data.members[id]); m.approved=!!ds.approve; if(await put("members",id,m)){ toast(ds.approve?"অনুমোদন দেওয়া হয়েছে":"অনুমোদন বাতিল হয়েছে"); if(inSheet) SHEETS.member(id); } return; }
+  if(ds.reject){ if(!armed(t)) return; if(await del("members",ds.reject)) toast("আবেদন বাতিল করা হয়েছে"); return; }
+  if(ds.resetPw){ if(!armed(t,"নিশ্চিত? আবার চাপুন")) return; const id=ds.resetPw; const tmp=String(Math.floor(100000+Math.random()*900000)); const d=clone(S.data.members[id]); delete d.pw; Object.assign(d,await makePw(tmp)); if(await put("members",id,d)){ sheet("পাসওয়ার্ড রিসেট হয়েছে",`<p>${esc(d.name)}-এর নতুন অস্থায়ী পাসওয়ার্ড:</p><p style="font-size:28px;font-weight:700;letter-spacing:.1em;text-align:center;margin:10px 0">${tmp}</p><p class="small muted">এটি ভাইকে জানিয়ে দিন। লগইনের পর সেটিংস থেকে বদলে নিতে বলুন।</p><button class="btn btn-primary btn-block" data-act="close">ঠিক আছে</button>`,{focus:false}); } return; }
+  if(ds.method){ S.ui.draft.method=ds.method; S.ui.errors={}; S.ui.codeSent=false; saveDraft(); render(); return; }
+  if(ds.step){ setStep(Number(ds.step)); return; }
+  if(ds.chip){ S.ui.draft[ds.chip]=S.ui.draft[ds.chip]===ds.val&&!["dept","status"].includes(ds.chip)?"":ds.val; delete S.ui.errors[ds.chip]; saveDraft(); render(); return; }
+  if(ds.rmCo){ S.ui.draft.companies.splice(Number(ds.rmCo),1); if(!S.ui.draft.companies.length) S.ui.draft.companies=[{}]; saveDraft(); render(); return; }
+  if(ds.priv){ const [k,v]=ds.priv.split(":"); S.ui.draft.privacy=Object.assign({},S.ui.draft.privacy||{},{[k]:v}); saveDraft(); render(); return; }
+  if(ds.themeSet){ PREFS.theme=ds.themeSet; savePrefs(); render(); return; }
+  switch(ds.act){
+    case "drawer": openDrawer(); break;
+    case "theme-toggle": PREFS.theme=isDark()?"light":"dark"; savePrefs(); render(); break;
+    case "map-reset": S.ui.mapDiv=null; S.ui.mapDist=null; render(); break;
+    case "close": closeAll(); break;
+    case "logout": setSession(null); S.ui.draft=null; S.ui.editing=false; closeAll(); go("welcome"); toast("লগআউট হয়েছে"); break;
+    case "toggle-pw": { const i=t.parentElement.querySelector("input"); i.type=i.type==="password"?"text":"password"; t.textContent=i.type==="password"?"দেখান":"লুকান"; break; }
+    case "change-pw-member": changePwSheet("m"); break;
+    case "change-pw-admin": changePwSheet("a"); break;
+    case "new-admin": adminForm(); break;
+    case "admin-add-member": adminMemberForm(); break;
+    case "filters": openFilters(false); break;
+    case "blood": after("search",()=>openFilters(true)); break;
+    case "clear-filters": S.ui.filters={}; closeAll(); render(); break;
+    case "apply-filters": { const f={}; document.querySelectorAll(".sheet [data-filter]").forEach(el=>{ if(el.value.trim()) f[el.dataset.filter]=el.value.trim().replace(/[০-৯]/g,c=>BN.indexOf(c)); }); S.ui.filters=f; closeAll(); render(); break; }
+    case "new-notice": after("notices",()=>noticeForm(null)); break;
+    case "new-event": after("events",()=>eventForm(null)); break;
+    case "add-trip": if(!me()){ go("join"); break; } after("journey",()=>tripForm(null)); break;
+    case "new-exp": sheet("আপনার অভিজ্ঞতা", `<form data-form="exp"><label class="f"><span>শিরোনাম <em>*</em></span><input class="in" name="title" required maxlength="120"></label><label class="f"><span>অভিজ্ঞতা <em>*</em></span><textarea class="in" name="body" required maxlength="3000" style="min-height:160px"></textarea></label><p class="hint" style="margin-top:-6px">অ্যাডমিন দেখে প্রকাশ করবেন।</p><button class="btn btn-primary btn-block" type="submit">জমা দিন</button></form>`); break;
+    case "edit-profile": startEdit(Number(t.dataset.to)||1); break;
+    case "step-back": setStep(S.ui.step-1); break;
+    case "step-next": setStep(S.ui.step+1); break;
+    case "submit-profile": submitProfile(); break;
+    case "add-co": S.ui.draft.companies=(S.ui.draft.companies||[]).concat([{}]); saveDraft(); render(); break;
+    case "rm-photo": delete S.ui.draft.photo; saveDraft(); render(); break;
+    case "reset-local": if(!armed(t,"নিশ্চিত? সব মুছে যাবে, আবার চাপুন")) return; try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(DRAFT_KEY);}catch(e){} COLS.forEach(c=>S.data[c]={}); setSession(null); S.ui.draft=null; go("welcome"); toast("সব তথ্য মুছে ফেলা হয়েছে"); break;
+    case "add-samples": t.disabled=true; await addSamples(); break;
+    case "rm-samples": if(!armed(t)) return; await removeSamples(); break;
+    case "forgot": S.ui.fp={stage:1}; forgotSheet(); break;
+  }
+});
+
+document.addEventListener("input", ev=>{
+  const el=ev.target, ds=el.dataset;
+  if(el.id==="q"){ S.ui.q=el.value; const res=searchResults(); document.getElementById("results").innerHTML=resultsHtml(res); document.getElementById("rcount").textContent=bn(res.length)+" জন ভাই পাওয়া গেছে"; return; }
+  if(ds.f){ if(ds.f==="mobile" && (!S.ui.draft.whatsapp || S.ui.draft.whatsapp===S.ui.draft.mobile) && !S.ui.draft.waDiff) S.ui.draft.whatsapp=el.value; if(ds.f==="loginId" && S.ui.draft.verifiedId!==el.value) S.ui.draft.verified=false; S.ui.draft[ds.f]=el.value; if(S.ui.errors[ds.f]){ delete S.ui.errors[ds.f]; const er=el.parentElement.querySelector(".err"); if(er) er.remove(); } saveDraft(); return; }
+  if(ds.co){ const [i,k]=ds.co.split(":"); S.ui.draft.companies[Number(i)][k]=el.value; saveDraft(); return; }
+});
+document.addEventListener("change", async ev=>{
+  const el=ev.target, ds=el.dataset;
+  if(ds.f && el.tagName==="SELECT"){ S.ui.draft[ds.f]=el.value; if(S.ui.errors[ds.f]){ delete S.ui.errors[ds.f]; const er=el.parentElement.querySelector(".err"); if(er) er.remove(); } saveDraft(); return; }
+  if(ds.same==="wa"){ const d=S.ui.draft; if(el.checked){ d.whatsapp=d.mobile||""; d.waDiff=false; } else { d.whatsapp=""; d.waDiff=true; } saveDraft(); render(); return; }
+  if(ds.same==="addr"){ const d=S.ui.draft; if(el.checked){ d.permAddr=d.presentAddr||""; d.permDistrict=d.presentDistrict||""; d.permSame=true; } else { d.permSame=false; d.permDistrict=""; d.permAddr=""; } saveDraft(); render(); return; }
+  if(ds.dob){ const d=S.ui.draft; const [y,m,dd]=(d.dob||"").split("-"); d._dob=Object.assign({y:y||"",m:m?String(Number(m)):"",d:dd?String(Number(dd)):""},d._dob||{},{[ds.dob]:el.value}); const p=d._dob; d.dob=(p.y&&p.m&&p.d)?p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"):""; saveDraft(); return; }
+  if(ds.photo!==undefined && el.files && el.files[0]){ try{ S.ui.draft.photo=await readPhoto(el.files[0]); saveDraft(); render(); }catch(e){ toast("ছবিটি পড়া যায়নি; অন্য ছবি দিন"); } return; }
+  if(el.id==="trip-type"){ document.getElementById("trip-country").classList.toggle("hidden",el.value!=="foreign"); return; }
+  if(ds.act==="saver"){ PREFS.saver=el.checked; savePrefs(); render(); return; }
+  if(ds.act==="local-admin"){ S.localAdmin=el.checked; lsSave(); render(); toast(el.checked?"অ্যাডমিন মোড চালু":"অ্যাডমিন মোড বন্ধ"); return; }
+});
+
+document.addEventListener("submit", async ev=>{
+  const f=ev.target; if(!f.dataset.form) return; ev.preventDefault();
+  const v=Object.fromEntries(new FormData(f).entries()); const id=f.dataset.id;
+  const btn=f.querySelector('[type="submit"]'); if(btn) btn.disabled=true;
+  let ok=false;
+  switch(f.dataset.form){
+    case "notice": { const old=id?S.data.notices[id]:null; ok=await put("notices",id||newId(),{title:v.title.trim(),body:v.body.trim(),category:v.category,link:safeUrl(v.link),pinned:!!v.pinned,at:old?old.at:Date.now()}); if(ok){ closeAll(); toast(id?"পরিবর্তন সংরক্ষণ হয়েছে":"নোটিশ প্রকাশ হয়েছে"); } break; }
+    case "event": { if(v.end && v.end<v.start){ toast("শেষের তারিখ শুরুর আগে হতে পারে না"); break; } ok=await put("events",id||newId(),{name:v.name.trim(),type:v.type,start:v.start,end:v.end||v.start,place:v.place.trim(),mapLink:safeUrl(v.mapLink),details:(v.details||"").trim()}); if(ok){ closeAll(); toast(id?"পরিবর্তন সংরক্ষণ হয়েছে":"ইভেন্ট প্রকাশ হয়েছে"); } break; }
+    case "trip": { const mid=f.dataset.mid||null; const base = mid ? S.data.members[mid] : me(); if(!base) break; const trip={id:id||newId(),type:v.type,month:Number(v.month),year:Number(v.year),place:(v.place||"").trim(),country:v.type==="foreign"?(v.country||"").trim():"",note:(v.note||"").trim()}; const trips=(base.trips||[]).filter(x=>x.id!==trip.id).concat([trip]); if(mid){ const d=clone(base); d.trips=trips; d.updatedAt=Date.now(); ok=await put("members",mid,d); if(ok){ toast(id?"সফর হালনাগাদ হয়েছে":"সফর যোগ হয়েছে"); S.ui.profileTab="j"; setTimeout(()=>SHEETS.member(mid),50); } } else { ok=await updateMe({trips}); if(ok){ closeAll(); render(); toast(id?"সফর হালনাগাদ হয়েছে":"সফর যোগ হয়েছে"); } } break; }
+    case "adminmember": { const er=document.getElementById("am-err"); const name=(v.name||"").trim(); const mob=(v.mobile||"").trim(); if(!name){ er.textContent="নাম লিখুন"; break; } if(normId(mob).replace(/\D/g,"").length<10){ er.textContent="সঠিক মোবাইল নম্বর লিখুন"; break; } if(findMember(mob)){ er.textContent="এই মোবাইল নম্বর দিয়ে আগেই একজন সদস্য আছেন"; break; } if(v.cdc && list("members").some(m=>m.cdc && normId(m.cdc)===normId(v.cdc))){ er.textContent="এই CDC নম্বর দিয়ে আগেই একজন সদস্য আছেন"; break; } if(String(v.pw||"").length<4){ er.textContent="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন"; break; } const dist=v.district||""; const mid=newId(); const d=Object.assign({name,mobile:mob,whatsapp:mob,loginId:mob,method:"mobile",dept:v.dept||"",rank:v.rank||"",batch:v.batch||"",blood:v.blood||"",cdc:(v.cdc||"").trim(),status:v.status||"ashore",presentDistrict:dist,permDistrict:dist,location:v.status==="onboard"?"":dist,companies:[],trips:[],privacy:{},approved:true,addedBy:S.session.id,createdAt:Date.now(),updatedAt:Date.now()},await makePw(v.pw)); ok=await put("members",mid,d); if(ok){ sheet("সদস্য যোগ হয়েছে",`<p style="margin-top:0"><b>${esc(name)}</b> এখন যাচাইকৃত সদস্য। নিচের লগইন তথ্য ভাইকে জানিয়ে দিন:</p><div class="card" style="text-align:center"><div class="small muted">মোবাইল নম্বর</div><div style="font-size:22px;font-weight:700">${esc(mob)}</div><div class="small muted" style="margin-top:8px">পাসওয়ার্ড</div><div style="font-size:26px;font-weight:700;letter-spacing:.08em">${esc(v.pw)}</div></div><p class="small muted">লগইনের পর ভাই নিজে সেটিংস থেকে পাসওয়ার্ড বদলাতে পারবেন।</p><div class="stack"><button class="btn btn-primary btn-block" data-add-trip-for="${esc(mid)}">${ic("plus","width=18 height=18")}এই ভাইয়ের সফর যোগ করুন</button><button class="btn btn-ghost btn-block" data-act="admin-add-member">আরেকজন সদস্য যোগ করুন</button><button class="btn btn-ghost btn-block" data-act="close">শেষ</button></div>`,{focus:false}); } break; }
+    case "question": ok=await put("qa",newId(),{by:S.meId,topic:v.topic,text:v.text.trim(),at:Date.now(),answers:[]}); if(ok){ f.reset(); toast("প্রশ্ন জমা হয়েছে"); } break;
+    case "answer": { const q=clone(S.data.qa[id]); q.answers=(q.answers||[]).concat([{by:S.meId||("a:"+S.session.id),text:v.text.trim(),at:Date.now()}]); ok=await put("qa",id,q); if(ok) toast("উত্তর দেওয়া হয়েছে"); break; }
+    case "library": ok=await put("library",newId(),{kind:f.dataset.kind,title:v.title.trim(),author:(v.author||"").trim(),link:safeUrl(v.link),note:(v.note||"").trim(),video:!!v.video,at:Date.now()}); if(ok){ closeAll(); toast("যোগ করা হয়েছে"); } break;
+    case "exp": ok=await put("experiences",newId(),{by:S.meId,title:v.title.trim(),body:v.body.trim(),approved:isAdmin(),at:Date.now()}); if(ok){ closeAll(); toast(isAdmin()?"প্রকাশ হয়েছে":"জমা হয়েছে, অ্যাডমিন দেখে প্রকাশ করবেন"); } break;
+    case "login": { const er=document.getElementById("login-err"); const m=findMember(v.id); if(!m){ er.textContent="এই তথ্য দিয়ে কোনো প্রোফাইল পাওয়া যায়নি। নতুন হলে নিবন্ধন করুন।"; break; } if(!(m.pwHash||m.pw!=null)){ er.textContent="এই প্রোফাইলে পাসওয়ার্ড সেট করা নেই। “পাসওয়ার্ড ভুলে গেছেন?” থেকে সেট করুন।"; break; } if(!(await checkPw(m,v.pw))){ er.textContent="পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।"; break; } setSession({t:"m",id:m.id},!!v.remember); if(m.pw!=null && !m.pwHash){ const d=clone(S.data.members[m.id]); delete d.pw; Object.assign(d,await makePw(v.pw)); put("members",m.id,d); } toast("স্বাগতম, "+m.name); go("home"); break; }
+    case "adminlogin": { const er=document.getElementById("alogin-err"); const u=normId(v.u); if(!list("admins").length && u==="admin" && v.pw==="admin123"){ const rec=Object.assign({name:"প্রধান অ্যাডমিন",role:"super",mustChange:true,createdAt:Date.now()},await makePw(v.pw)); if(await put("admins","admin",rec)){ setSession({t:"a",id:"admin"}); toast("স্বাগতম! প্রথমেই পাসওয়ার্ড বদলে নিন।"); go("admin"); } break; } const a=S.data.admins[u]; if(!a || !(await checkPw(a,v.pw))){ er.textContent="ইউজারনেম বা পাসওয়ার্ড মেলেনি।"; break; } setSession({t:"a",id:u}); toast("স্বাগতম, "+(a.name||u)); go("admin"); break; }
+    case "forgot1": { const m=findMember(v.id); if(!m){ document.getElementById("fp-err").textContent="এই তথ্য দিয়ে কোনো প্রোফাইল পাওয়া যায়নি।"; break; } S.ui.fp={stage:2,id:m.id,label:v.id.trim()}; forgotSheet(); toast("কোড পাঠানো হয়েছে (প্রোটোটাইপ)"); break; }
+    case "forgot2": { const er=document.getElementById("fp-err"); const code=String(v.code).replace(/[০-৯]/g,c=>BN.indexOf(c)); if(!/^\d{4,6}$/.test(code)){ er.textContent="৪ সংখ্যার কোড দিন"; break; } if(String(v.pw).length<4){ er.textContent="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন"; break; } const id=S.ui.fp.id; const d=clone(S.data.members[id]); delete d.pw; Object.assign(d,await makePw(v.pw)); if(await put("members",id,d)){ S.ui.fp=null; closeAll(); setSession({t:"m",id}); toast("পাসওয়ার্ড সেট হয়েছে, আপনি লগইন করেছেন"); go("home"); } break; }
+    case "changepw": { const er=document.getElementById("cp-err"); const isA=f.dataset.kind==="a"; const col=isA?"admins":"members"; const id=isA?S.session.id:S.meId; const rec=S.data[col][id]; if(!rec) break; if((rec.pwHash||rec.pw!=null) && !(await checkPw(rec,v.old))){ er.textContent="বর্তমান পাসওয়ার্ড মেলেনি"; break; } if(String(v.pw).length<4){ er.textContent="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন"; break; } const d=clone(rec); delete d.pw; delete d.mustChange; Object.assign(d,await makePw(v.pw)); if(await put(col,id,d)){ closeAll(); toast("পাসওয়ার্ড বদলানো হয়েছে"); } break; }
+    case "newadmin": { const er=document.getElementById("na-err"); const u=normId(v.u); if(!/^[a-z0-9_.\-]{3,30}$/.test(u)){ er.textContent="ইউজারনেম ৩-৩০ অক্ষরের ইংরেজি অক্ষর বা সংখ্যা হতে হবে"; break; } if(S.data.admins[u]){ er.textContent="এই ইউজারনেম আগেই আছে"; break; } if(String(v.pw).length<4){ er.textContent="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন"; break; } if(await put("admins",u,Object.assign({name:v.name.trim(),role:v.role==="super"?"super":"admin",mustChange:true,createdAt:Date.now()},await makePw(v.pw)))){ closeAll(); toast("নতুন অ্যাডমিন যোগ হয়েছে: @"+u); } break; }
+  }
+  if(btn && btn.isConnected) btn.disabled=false;
+});
+document.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.closest && e.target.closest("svg [role=button]")){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click",{bubbles:true})); return; } if(e.key==="Escape" && document.getElementById("overlay").innerHTML) closeAll(); });
+
+init();
+</script>
+</body>
+</html>
